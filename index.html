@@ -23,8 +23,8 @@
   --primary:#2456a6;
   --primary-dark:#173d7a;
   --border:#e1e8f1;
-  --nav:rgba(255,255,255,.92);
-  --shadow:0 12px 35px rgba(25,49,83,.07);
+  --nav:rgba(255,255,255,.94);
+  --shadow:0 8px 25px rgba(25,49,83,.055);
 }
 
 body.dark {
@@ -36,8 +36,8 @@ body.dark {
   --primary:#83b2ff;
   --primary-dark:#a7c9ff;
   --border:#263750;
-  --nav:rgba(11,18,32,.94);
-  --shadow:0 12px 35px rgba(0,0,0,.2);
+  --nav:rgba(11,18,32,.95);
+  --shadow:0 8px 25px rgba(0,0,0,.18);
 }
 
 * {
@@ -51,7 +51,7 @@ body {
   font-family:'DM Sans',sans-serif;
   background:var(--bg);
   color:var(--text);
-  line-height:1.7;
+  line-height:1.65;
   transition:background .3s,color .3s;
 }
 
@@ -75,6 +75,8 @@ img {
   margin:auto;
 }
 
+/* NAVIGATION */
+
 header {
   position:sticky;
   top:0;
@@ -85,11 +87,11 @@ header {
 }
 
 nav {
-  min-height:72px;
+  min-height:65px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:20px;
+  gap:15px;
 }
 
 .logo {
@@ -106,7 +108,7 @@ nav {
 .nav-links {
   display:flex;
   align-items:center;
-  gap:25px;
+  gap:23px;
   list-style:none;
 }
 
@@ -114,6 +116,7 @@ nav {
   font-size:13px;
   font-weight:600;
   color:var(--muted);
+  transition:color .2s;
 }
 
 .nav-links a:hover {
@@ -123,7 +126,7 @@ nav {
 .nav-actions {
   display:flex;
   align-items:center;
-  gap:12px;
+  gap:10px;
 }
 
 .theme-toggle,.menu-toggle {
@@ -132,9 +135,14 @@ nav {
   color:var(--text);
   cursor:pointer;
   border-radius:50%;
-  width:38px;
-  height:38px;
-  font-size:17px;
+  width:36px;
+  height:36px;
+  font-size:16px;
+  transition:background .2s,transform .2s;
+}
+
+.theme-toggle:hover {
+  transform:rotate(15deg);
 }
 
 .menu-toggle {
@@ -145,31 +153,31 @@ nav {
 /* HERO */
 
 .hero {
-  padding:100px 0 90px;
+  padding:70px 0 62px;
   background:
-    radial-gradient(circle at 85% 20%,rgba(71,130,220,.12),transparent 30%),
-    radial-gradient(circle at 5% 90%,rgba(71,130,220,.08),transparent 28%);
+    radial-gradient(circle at 85% 20%,rgba(71,130,220,.11),transparent 30%),
+    radial-gradient(circle at 5% 90%,rgba(71,130,220,.07),transparent 28%);
 }
 
 .hero-content {
   display:grid;
   grid-template-columns:1.4fr .8fr;
   align-items:center;
-  gap:65px;
+  gap:50px;
 }
 
 .eyebrow {
   display:inline-flex;
   align-items:center;
   gap:9px;
-  padding:7px 13px;
+  padding:6px 12px;
   border-radius:30px;
   background:var(--soft);
   color:var(--primary);
   font-size:11px;
   font-weight:800;
   letter-spacing:1px;
-  margin-bottom:22px;
+  margin-bottom:17px;
 }
 
 .eyebrow:before {
@@ -181,31 +189,31 @@ nav {
 }
 
 .hero h1 {
-  font-size:clamp(38px,5.3vw,62px);
-  letter-spacing:-2.4px;
+  font-size:clamp(38px,5.3vw,60px);
+  letter-spacing:-2.2px;
   font-weight:800;
-  margin-bottom:10px;
+  margin-bottom:8px;
 }
 
 .hero-role {
   font-family:'Manrope',sans-serif;
-  font-size:clamp(17px,2vw,22px);
+  font-size:clamp(17px,2vw,21px);
   font-weight:700;
   color:var(--muted);
-  margin-bottom:20px;
+  margin-bottom:15px;
 }
 
 .hero-description {
   max-width:630px;
   color:var(--muted);
-  font-size:15px;
-  margin-bottom:28px;
+  font-size:14px;
+  margin-bottom:22px;
 }
 
 .hero-buttons {
   display:flex;
   flex-wrap:wrap;
-  gap:13px;
+  gap:11px;
 }
 
 .btn {
@@ -213,12 +221,12 @@ nav {
   justify-content:center;
   align-items:center;
   gap:8px;
-  padding:12px 21px;
+  padding:10px 19px;
   border-radius:8px;
   font-size:13px;
   font-weight:700;
   border:1px solid var(--primary);
-  transition:.25s;
+  transition:background .25s,transform .25s,box-shadow .25s;
 }
 
 .btn-primary {
@@ -229,6 +237,7 @@ nav {
 .btn-primary:hover {
   background:var(--primary-dark);
   transform:translateY(-2px);
+  box-shadow:0 5px 15px rgba(36,86,166,.18);
 }
 
 .btn-outline {
@@ -245,8 +254,8 @@ nav {
   align-items:center;
   gap:7px;
   color:var(--muted);
-  font-size:13px;
-  margin-top:23px;
+  font-size:12px;
+  margin-top:17px;
 }
 
 .hero-image-wrap {
@@ -255,22 +264,27 @@ nav {
 }
 
 .hero-image-frame {
-  width:275px;
-  height:325px;
-  border-radius:22px;
-  padding:9px;
+  width:250px;
+  height:295px;
+  border-radius:20px;
+  padding:8px;
   background:var(--surface);
   border:1px solid var(--border);
   box-shadow:var(--shadow);
   transform:rotate(2deg);
   overflow:hidden;
+  transition:transform .35s;
+}
+
+.hero-image-frame:hover {
+  transform:rotate(0deg) translateY(-4px);
 }
 
 .hero-image-frame img {
   width:100%;
   height:100%;
   object-fit:cover;
-  border-radius:15px;
+  border-radius:14px;
   transform:rotate(-2deg);
 }
 
@@ -287,144 +301,150 @@ nav {
   font-size:13px;
 }
 
-/* SECTIONS */
+/* COMPACT SECTIONS */
 
 section {
-  padding:82px 0;
-  scroll-margin-top:75px;
+  padding:53px 0;
+  scroll-margin-top:65px;
 }
 
 .section-heading {
-  margin-bottom:35px;
+  margin-bottom:23px;
 }
 
 .section-kicker {
   color:var(--primary);
-  font-size:11px;
+  font-size:10px;
   font-weight:800;
   letter-spacing:2px;
   text-transform:uppercase;
-  margin-bottom:9px;
+  margin-bottom:5px;
 }
 
 .section-title {
-  font-size:clamp(27px,3vw,35px);
-  letter-spacing:-1px;
-  margin-bottom:10px;
+  font-size:clamp(25px,3vw,32px);
+  letter-spacing:-.8px;
+  margin-bottom:6px;
 }
 
 .section-subtitle {
   max-width:650px;
   color:var(--muted);
-  font-size:14px;
+  font-size:13px;
 }
+
+/* ABOUT */
 
 .about-grid {
   display:grid;
   grid-template-columns:1.3fr .7fr;
-  gap:25px;
+  gap:17px;
 }
 
 .about-card,.info-card,.training-card,
 .project-card,.education-card,.skill-card {
   background:var(--surface);
   border:1px solid var(--border);
-  border-radius:18px;
+  border-radius:15px;
   box-shadow:var(--shadow);
 }
 
 .about-card {
-  padding:30px;
+  padding:23px 25px;
 }
 
 .about-card p {
   color:var(--muted);
-  font-size:14px;
-  margin-bottom:14px;
+  font-size:13px;
+  margin-bottom:10px;
+}
+
+.about-card p:last-child {
+  margin-bottom:0;
 }
 
 .info-card {
-  padding:26px;
+  padding:22px;
   display:flex;
   flex-direction:column;
   justify-content:center;
-  gap:18px;
+  gap:13px;
 }
 
 .info-item small {
   display:block;
   color:var(--muted);
-  font-size:11px;
+  font-size:10px;
   text-transform:uppercase;
   letter-spacing:1px;
-  margin-bottom:3px;
+  margin-bottom:2px;
 }
 
 .info-item strong {
-  font-size:14px;
+  font-size:13px;
 }
 
 /* EDUCATION */
 
 .education-list {
   display:grid;
-  gap:16px;
+  gap:11px;
 }
 
 .education-card {
-  padding:24px 27px;
+  padding:17px 22px;
   display:flex;
   justify-content:space-between;
-  gap:20px;
+  gap:15px;
 }
 
 .education-card h3 {
-  font-size:16px;
-  margin-bottom:5px;
+  font-size:15px;
+  margin-bottom:3px;
 }
 
 .education-card p {
   color:var(--muted);
-  font-size:13px;
+  font-size:12px;
 }
 
 .education-date {
   color:var(--primary);
-  font-size:13px;
+  font-size:12px;
   font-weight:700;
   white-space:nowrap;
 }
 
 .education-score {
   display:inline-block;
-  margin-top:9px;
-  padding:4px 10px;
+  margin-top:6px;
+  padding:3px 9px;
   border-radius:5px;
   background:var(--soft);
   color:var(--primary);
-  font-size:12px;
+  font-size:11px;
   font-weight:700;
 }
 
 /* TRAINING */
 
 .training-card {
-  padding:30px;
+  padding:22px;
   display:grid;
-  grid-template-columns:90px 1fr;
-  gap:25px;
+  grid-template-columns:78px 1fr;
+  gap:19px;
   align-items:start;
 }
 
 .training-logo {
-  width:85px;
-  height:85px;
-  border-radius:12px;
+  width:75px;
+  height:75px;
+  border-radius:10px;
   border:1px solid var(--border);
   background:#fff;
   display:grid;
   place-items:center;
-  padding:9px;
+  padding:8px;
   overflow:hidden;
 }
 
@@ -435,36 +455,36 @@ section {
 }
 
 .training-card h3 {
-  font-size:19px;
-  margin-bottom:5px;
+  font-size:17px;
+  margin-bottom:4px;
 }
 
 .training-meta {
   color:var(--primary);
-  font-size:13px;
+  font-size:12px;
   font-weight:700;
-  margin-bottom:12px;
+  margin-bottom:8px;
 }
 
 .training-card p {
   color:var(--muted);
-  font-size:14px;
+  font-size:13px;
 }
 
 .training-topics,.skill-tags,.project-tech {
   display:flex;
   flex-wrap:wrap;
-  gap:8px;
-  margin-top:16px;
+  gap:7px;
+  margin-top:12px;
 }
 
 .tag {
   display:inline-block;
-  padding:6px 10px;
-  border-radius:6px;
+  padding:5px 9px;
+  border-radius:5px;
   background:var(--soft);
   color:var(--primary);
-  font-size:11px;
+  font-size:10px;
   font-weight:700;
 }
 
@@ -473,21 +493,23 @@ section {
 .skills-grid {
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:17px;
+  gap:13px;
 }
 
 .skill-card {
-  padding:23px;
-  transition:.25s;
+  padding:18px;
+  transition:transform .25s,border-color .25s,box-shadow .25s;
 }
 
 .skill-card:hover {
   transform:translateY(-4px);
+  border-color:var(--primary);
+  box-shadow:var(--shadow);
 }
 
 .skill-card h3 {
-  font-size:15px;
-  margin-bottom:15px;
+  font-size:14px;
+  margin-bottom:11px;
 }
 
 /* PROJECTS */
@@ -495,82 +517,84 @@ section {
 .projects-grid {
   display:grid;
   grid-template-columns:repeat(2,1fr);
-  gap:22px;
+  gap:16px;
 }
 
 .project-card {
   overflow:hidden;
-  transition:.25s;
+  transition:transform .28s,border-color .28s,box-shadow .28s;
 }
 
 .project-card:hover {
-  transform:translateY(-5px);
+  transform:translateY(-4px);
+  border-color:var(--primary);
+  box-shadow:0 13px 30px rgba(25,49,83,.10);
 }
 
 .project-content {
-  padding:25px;
+  padding:20px;
 }
 
 .project-number {
-  font-size:11px;
+  font-size:10px;
   font-weight:800;
   color:var(--primary);
   letter-spacing:1.5px;
-  margin-bottom:9px;
+  margin-bottom:7px;
 }
 
 .project-card h3 {
-  font-size:18px;
-  margin-bottom:10px;
+  font-size:16px;
+  margin-bottom:8px;
 }
 
 .project-card p {
   color:var(--muted);
-  font-size:13px;
-  margin-bottom:15px;
+  font-size:12px;
+  margin-bottom:11px;
 }
 
 .project-card ul {
-  padding-left:18px;
+  padding-left:17px;
   color:var(--muted);
-  font-size:13px;
-  margin-bottom:17px;
+  font-size:12px;
+  margin-bottom:12px;
 }
 
 .project-card li {
-  margin-bottom:6px;
+  margin-bottom:4px;
 }
 
 .project-status {
   display:inline-block;
-  padding:5px 10px;
+  padding:4px 9px;
   border-radius:5px;
   background:var(--soft);
   color:var(--primary);
-  font-size:11px;
+  font-size:10px;
   font-weight:700;
-  margin-bottom:12px;
+  margin-bottom:9px;
 }
 
 .gallery-label {
-  font-size:11px;
+  font-size:10px;
   font-weight:800;
   color:var(--muted);
   letter-spacing:1px;
   text-transform:uppercase;
-  margin:20px 0 10px;
+  margin:15px 0 8px;
 }
 
 .project-gallery {
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:9px;
+  gap:7px;
 }
 
 .gallery-item {
   position:relative;
-  height:115px;
-  border-radius:8px;
+  height:105px;
+  border-radius:7px;
   overflow:hidden;
   background:var(--soft);
   border:1px solid var(--border);
@@ -581,21 +605,17 @@ section {
   width:100%;
   height:100%;
   object-fit:cover;
-  transition:.2s;
+  transition:transform .3s;
 }
 
 .gallery-item:hover img {
-  transform:scale(1.05);
+  transform:scale(1.07);
 }
 
 .gallery-item .image-fallback {
   position:absolute;
   inset:0;
-  font-size:11px;
-}
-
-.gallery-item img:not([src]) {
-  display:none;
+  font-size:10px;
 }
 
 /* CONTACT */
@@ -603,55 +623,55 @@ section {
 .contact-wrapper {
   display:grid;
   grid-template-columns:.85fr 1.15fr;
-  gap:25px;
+  gap:17px;
 }
 
 .contact-info,.contact-form {
   background:var(--surface);
   border:1px solid var(--border);
-  border-radius:18px;
-  padding:29px;
+  border-radius:15px;
+  padding:23px;
   box-shadow:var(--shadow);
 }
 
 .contact-info h3,.contact-form h3 {
-  font-size:18px;
-  margin-bottom:12px;
+  font-size:16px;
+  margin-bottom:9px;
 }
 
 .contact-info p {
-  font-size:13px;
+  font-size:12px;
   color:var(--muted);
-  margin-bottom:22px;
+  margin-bottom:17px;
 }
 
 .contact-detail {
-  margin-bottom:17px;
+  margin-bottom:13px;
 }
 
 .contact-detail small {
   display:block;
   color:var(--muted);
-  font-size:11px;
-  margin-bottom:3px;
+  font-size:10px;
+  margin-bottom:2px;
 }
 
 .contact-detail a,.contact-detail span {
-  font-size:13px;
+  font-size:12px;
   font-weight:600;
   overflow-wrap:anywhere;
 }
 
 .contact-form input,.contact-form textarea {
   width:100%;
-  padding:13px 14px;
-  margin-bottom:13px;
+  padding:11px 13px;
+  margin-bottom:10px;
   border:1px solid var(--border);
-  border-radius:8px;
+  border-radius:7px;
   background:var(--bg);
   color:var(--text);
   font:inherit;
-  font-size:13px;
+  font-size:12px;
   outline:none;
 }
 
@@ -660,7 +680,7 @@ section {
 }
 
 .contact-form textarea {
-  min-height:130px;
+  min-height:110px;
   resize:vertical;
 }
 
@@ -672,10 +692,10 @@ section {
 
 footer {
   border-top:1px solid var(--border);
-  padding:25px 0;
+  padding:19px 0;
   text-align:center;
   color:var(--muted);
-  font-size:12px;
+  font-size:11px;
 }
 
 /* LIGHTBOX */
@@ -693,6 +713,7 @@ footer {
 
 .lightbox.active {
   display:flex;
+  animation:fadeIn .2s ease;
 }
 
 .lightbox img {
@@ -704,8 +725,8 @@ footer {
 
 .lightbox-close {
   position:absolute;
-  top:20px;
-  right:28px;
+  top:17px;
+  right:25px;
   color:#fff;
   font-size:35px;
   cursor:pointer;
@@ -713,11 +734,29 @@ footer {
   border:none;
 }
 
+/* SCROLL ANIMATION */
+
+.reveal {
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity .65s ease,transform .65s ease;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@keyframes fadeIn {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+
 /* RESPONSIVE */
 
 @media(max-width:850px) {
-  .nav-links {gap:14px;}
-  .hero-content {gap:30px;}
+  .nav-links {gap:13px;}
+  .hero-content {gap:28px;}
   .skills-grid {grid-template-columns:repeat(2,1fr);}
 }
 
@@ -727,24 +766,25 @@ footer {
   .nav-links {
     display:none;
     position:absolute;
-    top:72px;
+    top:65px;
     left:0;
     width:100%;
-    padding:22px 5%;
+    padding:18px 5%;
     background:var(--surface);
     border-bottom:1px solid var(--border);
     flex-direction:column;
     align-items:flex-start;
-    gap:18px;
+    gap:14px;
   }
 
   .nav-links.active {display:flex;}
 
-  .hero {padding:70px 0;}
+  .hero {padding:50px 0;}
 
   .hero-content {
     grid-template-columns:1fr;
     text-align:center;
+    gap:24px;
   }
 
   .hero-description {
@@ -752,37 +792,55 @@ footer {
     margin-right:auto;
   }
 
-  .hero-buttons,.hero-location {justify-content:center;}
+  .hero-buttons,.hero-location {
+    justify-content:center;
+  }
 
   .hero-image-wrap {grid-row:1;}
 
   .hero-image-frame {
-    width:220px;
-    height:260px;
+    width:205px;
+    height:240px;
   }
 
   .about-grid,.contact-wrapper,.projects-grid {
     grid-template-columns:1fr;
   }
 
-  .training-card {grid-template-columns:1fr;}
+  .training-card {
+    grid-template-columns:1fr;
+  }
 
   .education-card {
     flex-direction:column;
-    gap:8px;
+    gap:5px;
   }
 
-  section {padding:65px 0;}
+  section {padding:40px 0;}
 }
 
 @media(max-width:480px) {
   .skills-grid {grid-template-columns:1fr;}
   .gallery-item {height:90px;}
   .hero h1 {letter-spacing:-1.5px;}
-
   .about-card,.info-card,.training-card,
   .project-content,.contact-info,.contact-form {
-    padding:21px;
+    padding:17px;
+  }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto !important;
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+  }
+
+  .reveal {
+    opacity:1;
+    transform:none;
   }
 }
 </style>
@@ -818,7 +876,7 @@ footer {
 <section class="hero" id="home">
 <div class="container hero-content">
 
-  <div>
+  <div class="reveal">
     <div class="eyebrow">VLSI DESIGN & VERIFICATION</div>
 
     <h1>Hi, I'm <span>Neha S.</span></h1>
@@ -840,7 +898,7 @@ footer {
     </div>
   </div>
 
-  <div class="hero-image-wrap">
+  <div class="hero-image-wrap reveal">
     <div class="hero-image-frame">
       <img src="Profile%20picture%20(1).png.png"
            alt="Neha S professional profile picture"
@@ -857,14 +915,14 @@ footer {
 <section id="about">
 <div class="container">
 
-  <div class="section-heading">
+  <div class="section-heading reveal">
     <div class="section-kicker">Introduction</div>
     <h2 class="section-title">About Me</h2>
     <p class="section-subtitle">A little about my background and technical interests.</p>
   </div>
 
   <div class="about-grid">
-    <div class="about-card">
+    <div class="about-card reveal">
       <p>
         I am an Electronics and Communication Engineering graduate with a strong interest in VLSI Design Verification and digital hardware development.
       </p>
@@ -878,7 +936,7 @@ footer {
       </p>
     </div>
 
-    <div class="info-card">
+    <div class="info-card reveal">
       <div class="info-item">
         <small>Career Focus</small>
         <strong>VLSI Design Verification</strong>
@@ -908,14 +966,14 @@ footer {
 <section id="education">
 <div class="container">
 
-  <div class="section-heading">
+  <div class="section-heading reveal">
     <div class="section-kicker">Academic Background</div>
     <h2 class="section-title">Education</h2>
   </div>
 
   <div class="education-list">
 
-    <div class="education-card">
+    <div class="education-card reveal">
       <div>
         <h3>B.E. – Electronics and Communication Engineering</h3>
         <p>Yenepoya Institute of Technology</p>
@@ -925,7 +983,7 @@ footer {
       <div class="education-date">2022 – 2026</div>
     </div>
 
-    <div class="education-card">
+    <div class="education-card reveal">
       <div>
         <h3>Pre-University Course (PUC)</h3>
         <p>Government PU College, Kalasa</p>
@@ -934,7 +992,7 @@ footer {
       <div class="education-date">2022</div>
     </div>
 
-    <div class="education-card">
+    <div class="education-card reveal">
       <div>
         <h3>SSLC</h3>
         <p>Karnataka Public School, Kalasa</p>
@@ -952,12 +1010,12 @@ footer {
 <section id="training">
 <div class="container">
 
-  <div class="section-heading">
+  <div class="section-heading reveal">
     <div class="section-kicker">Professional Development</div>
     <h2 class="section-title">Professional Training</h2>
   </div>
 
-  <div class="training-card">
+  <div class="training-card reveal">
 
     <div class="training-logo">
       <img src="maven_logo.png"
@@ -996,7 +1054,7 @@ footer {
 <section id="skills">
 <div class="container">
 
-  <div class="section-heading">
+  <div class="section-heading reveal">
     <div class="section-kicker">Technical Expertise</div>
     <h2 class="section-title">Skills & Technologies</h2>
     <p class="section-subtitle">Tools, languages and concepts used in my design and verification work.</p>
@@ -1004,7 +1062,7 @@ footer {
 
   <div class="skills-grid">
 
-    <div class="skill-card">
+    <div class="skill-card reveal">
       <h3>HDL & Programming</h3>
       <div class="skill-tags">
         <span class="tag">Verilog</span>
@@ -1013,7 +1071,7 @@ footer {
       </div>
     </div>
 
-    <div class="skill-card">
+    <div class="skill-card reveal">
       <h3>Verification</h3>
       <div class="skill-tags">
         <span class="tag">Testbench Development</span>
@@ -1024,7 +1082,7 @@ footer {
       </div>
     </div>
 
-    <div class="skill-card">
+    <div class="skill-card reveal">
       <h3>Digital Design</h3>
       <div class="skill-tags">
         <span class="tag">RTL Design</span>
@@ -1034,7 +1092,7 @@ footer {
       </div>
     </div>
 
-    <div class="skill-card">
+    <div class="skill-card reveal">
       <h3>EDA Tools</h3>
       <div class="skill-tags">
         <span class="tag">QuestaSim</span>
@@ -1045,7 +1103,7 @@ footer {
       </div>
     </div>
 
-    <div class="skill-card">
+    <div class="skill-card reveal">
       <h3>Protocols & Interfaces</h3>
       <div class="skill-tags">
         <span class="tag">APB</span>
@@ -1054,11 +1112,10 @@ footer {
       </div>
     </div>
 
-    <div class="skill-card">
+    <div class="skill-card reveal">
       <h3>Development Environment</h3>
       <div class="skill-tags">
         <span class="tag">Linux</span>
-        <span class="tag">Git</span>
         <span class="tag">KiCad</span>
         <span class="tag">Arduino IDE</span>
       </div>
@@ -1073,7 +1130,7 @@ footer {
 <section id="projects">
 <div class="container">
 
-  <div class="section-heading">
+  <div class="section-heading reveal">
     <div class="section-kicker">Selected Work</div>
     <h2 class="section-title">Projects</h2>
     <p class="section-subtitle">
@@ -1085,7 +1142,7 @@ footer {
 
     <!-- PROJECT 1 -->
 
-    <article class="project-card">
+    <article class="project-card reveal">
       <div class="project-content">
 
         <div class="project-number">PROJECT 01</div>
@@ -1127,7 +1184,7 @@ footer {
 
     <!-- PROJECT 2 -->
 
-    <article class="project-card">
+    <article class="project-card reveal">
       <div class="project-content">
 
         <div class="project-number">PROJECT 02</div>
@@ -1172,7 +1229,7 @@ footer {
 
     <!-- PROJECT 3 -->
 
-    <article class="project-card">
+    <article class="project-card reveal">
       <div class="project-content">
 
         <div class="project-number">PROJECT 03</div>
@@ -1222,7 +1279,7 @@ footer {
 
     <!-- PROJECT 4 -->
 
-    <article class="project-card">
+    <article class="project-card reveal">
       <div class="project-content">
 
         <div class="project-number">PROJECT 04</div>
@@ -1274,7 +1331,7 @@ footer {
 
     <!-- PROJECT 5 -->
 
-    <article class="project-card">
+    <article class="project-card reveal">
       <div class="project-content">
 
         <div class="project-number">PROJECT 05</div>
@@ -1332,7 +1389,7 @@ footer {
 <section id="contact">
 <div class="container">
 
-  <div class="section-heading">
+  <div class="section-heading reveal">
     <div class="section-kicker">Get In Touch</div>
     <h2 class="section-title">Contact Me</h2>
     <p class="section-subtitle">
@@ -1342,7 +1399,7 @@ footer {
 
   <div class="contact-wrapper">
 
-    <div class="contact-info">
+    <div class="contact-info reveal">
       <h3>Let's Connect</h3>
 
       <p>
@@ -1374,7 +1431,7 @@ footer {
       </div>
     </div>
 
-    <form class="contact-form" action="https://formspree.io/f/meozayqr" method="POST">
+    <form class="contact-form reveal" action="https://formspree.io/f/meozayqr" method="POST">
       <h3>Send a Message</h3>
 
       <input type="text" name="name" placeholder="Your Name" required>
@@ -1407,6 +1464,7 @@ footer {
 </div>
 
 <script>
+
 /* IMAGE FALLBACK */
 
 function imageFallback(img) {
@@ -1433,7 +1491,7 @@ themeToggle.addEventListener("click", () => {
   try {
     localStorage.setItem("portfolio-theme", isDark ? "dark" : "light");
   } catch (error) {
-    // Theme still works if browser storage is unavailable.
+    // Default theme remains functional.
   }
 });
 
@@ -1445,7 +1503,7 @@ try {
     themeToggle.textContent = "☀";
   }
 } catch (error) {
-  // Use the default light theme.
+  // Use default light theme.
 }
 
 /* MOBILE MENU */
@@ -1455,11 +1513,13 @@ const navLinks = document.getElementById("navLinks");
 
 menuToggle.addEventListener("click", () => {
   navLinks.classList.toggle("active");
+  menuToggle.textContent = navLinks.classList.contains("active") ? "×" : "☰";
 });
 
 document.querySelectorAll(".nav-links a").forEach(link => {
   link.addEventListener("click", () => {
     navLinks.classList.remove("active");
+    menuToggle.textContent = "☰";
   });
 });
 
@@ -1498,9 +1558,36 @@ document.addEventListener("keydown", event => {
   }
 });
 
+/* SCROLL REVEAL ANIMATION */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold:0.12,
+    rootMargin:"0px 0px -25px 0px"
+  });
+
+  revealElements.forEach(element => {
+    revealObserver.observe(element);
+  });
+} else {
+  revealElements.forEach(element => {
+    element.classList.add("visible");
+  });
+}
+
 /* FOOTER YEAR */
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
 </script>
 
 </body>
