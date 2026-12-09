@@ -1,283 +1,417 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Neha S | Portfolio</title>
-  <link rel="icon" type="image/png" href="favicon.png" />
-
-  <script>
-    function toggleDarkMode() {
-      document.body.classList.toggle("dark-mode");
-      const icon = document.getElementById("theme-icon");
-      icon.textContent = document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
-    }
-  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Neha S - VLSI Design Verification Engineer. Verilog, SystemVerilog, UVM, RTL Design and Functional Verification.">
+  <title>Neha S | VLSI Design Verification Engineer</title>
+  <link rel="icon" type="image/png" href="favicon.png">
 
   <style>
-    html {
-      scroll-behavior: smooth;
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --text: #202b3c;
+      --muted: #64748b;
+      --primary: #0756a5;
+      --accent: #1685d8;
+      --border: #e2e8f0;
+      --nav: #101c30;
+      --shadow: 0 8px 28px rgba(15, 35, 65, 0.06);
     }
 
-    body {
-      background-color: #fdfdfd;
-      color: #2b2d42;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    body.dark-mode {
+      --bg: #101827;
+      --surface: #192538;
+      --text: #edf2f7;
+      --muted: #b0bdce;
+      --primary: #75baff;
+      --accent: #4ba5ed;
+      --border: #34445b;
+      --nav: #0b1321;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    /* Dark Mode */
-    .dark-mode {
-      background-color: #1e1e1e;
-      color: #f1f1f1;
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
     }
 
-    .dark-mode header,
-    .dark-mode nav {
-      background-color: #121212;
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      line-height: 1.7;
+      transition: background 0.3s, color 0.3s;
     }
 
-    .dark-mode section {
-      background-color: #2a2a2a;
-      color: #f1f1f1;
+    a {
+      color: var(--primary);
+      text-decoration: none;
     }
 
-    .dark-mode a {
-      color: #f48c06;
-    }
-
-    .dark-mode .resume-btn {
-      background-color: #f48c06;
-      color: white;
-    }
-
-    .dark-mode .resume-btn:hover {
-      background-color: #e07a05;
-    }
-
-    .dark-mode footer {
-      color: #aaa;
-    }
-
-    .dark-mode h2,
-    .dark-mode h3 {
-      color: #f1f1f1;
-    }
-
-    .theme-toggle {
-      position: relative;
-      top: unset;
-      right: unset;
-      font-size: 1.5rem;
-      cursor: pointer;
-      background: transparent;
-      border: none;
-      color: #ef8354;
-      transition: color 0.3s;
+    a:hover {
+      color: var(--accent);
     }
 
     nav {
-      background-color: #2b2d42;
-      color: white;
-      padding: 0.8rem 1rem;
       position: sticky;
       top: 0;
       z-index: 1000;
+      background: var(--nav);
+      padding: 15px 5%;
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 1.5rem;
+      gap: 25px;
       flex-wrap: wrap;
     }
 
     nav a {
-      color: #ef8354;
-      text-decoration: none;
-      font-weight: bold;
-      transition: color 0.3s;
+      color: #e6edf7;
+      font-size: 0.92rem;
+      font-weight: 600;
     }
 
     nav a:hover {
-      color: #ffffff;
+      color: #64b5f6;
+    }
+
+    .theme-toggle {
+      background: none;
+      border: none;
+      font-size: 1.25rem;
+      cursor: pointer;
     }
 
     header {
-      background-color: #2b2d42;
+      background: linear-gradient(135deg, #101c30, #123e70);
       color: white;
-      padding: 2rem;
       text-align: center;
+      padding: 65px 20px 70px;
+    }
+
+    .profile {
+      width: 145px;
+      height: 145px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid white;
+      margin-bottom: 18px;
     }
 
     header h1 {
-      margin-bottom: 0.5rem;
-      font-size: 2.5rem;
+      font-size: 2.7rem;
+      margin-bottom: 5px;
     }
 
-    header p {
-      margin: 0.3rem 0;
+    .headline {
+      font-size: 1.15rem;
+      color: #b9dcff;
+      font-weight: 600;
+      margin-bottom: 12px;
     }
 
-    .contact a {
-      color: #8d99ae;
-      text-decoration: none;
+    .location {
+      color: #d3deec;
+      margin-bottom: 15px;
+    }
+
+    .header-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+
+    .header-links a {
+      color: #d4eaff;
+      font-size: 0.95rem;
+    }
+
+    .header-links a:hover {
+      color: white;
+      text-decoration: underline;
+    }
+
+    .hero-tags {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 22px;
+    }
+
+    .hero-tags span {
+      border: 1px solid #719bc7;
+      background: rgba(255,255,255,0.08);
+      color: #e8f3ff;
+      padding: 5px 13px;
+      border-radius: 20px;
+      font-size: 0.83rem;
+    }
+
+    main {
+      max-width: 1050px;
+      margin: auto;
+      padding: 25px 20px;
     }
 
     section {
-      padding: 2rem;
-      max-width: 900px;
-      margin: auto;
-      background: #ffffff;
-      margin-top: 1rem;
+      background: var(--surface);
+      padding: 30px;
+      margin: 22px 0;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    section h2 {
+      color: var(--primary);
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    section h3 {
+      font-size: 1.12rem;
+      margin-bottom: 5px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .experience-card,
+    .project-card {
+      padding: 20px;
+      border: 1px solid var(--border);
       border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      margin-bottom: 16px;
+      background: var(--surface);
     }
 
-    h2, h3 {
-      color: #2b2d42;
+    .experience-card:last-child,
+    .project-card:last-child {
+      margin-bottom: 0;
     }
 
-    ul {
-      list-style: none;
-      padding-left: 0;
+    .experience-card ul,
+    .project-card ul {
+      padding-left: 20px;
+      margin-top: 10px;
     }
 
-    ul li::before {
-      content: "✅ ";
-      margin-right: 0.5rem;
+    .experience-card li,
+    .project-card li {
+      margin-bottom: 7px;
     }
 
-    .resume-btn {
-      display: block;
-      width: fit-content;
-      margin: 2rem auto 0;
-      padding: 0.75rem 1.5rem;
-      background-color: #ef8354;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 1rem;
-      text-decoration: none;
-      transition: background-color 0.3s ease;
+    .status {
+      display: inline-block;
+      color: #087b4b;
+      background: #d9f6e7;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 8px;
     }
 
-    .resume-btn:hover {
-      background-color: #d76b3f;
+    body.dark-mode .status {
+      color: #8ce5b5;
+      background: #174c3a;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-card {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .skill-card h3 {
+      color: var(--primary);
+      margin-bottom: 9px;
+    }
+
+    .skill-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .education-card {
+      border-left: 4px solid var(--accent);
+      padding: 5px 0 5px 18px;
+    }
+
+    .education-card p {
+      margin: 5px 0;
     }
 
     .project-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-      margin-top: 1.5rem;
+      gap: 18px;
     }
 
-    .project {
-      background-color: #ffffff;
-      border: 1px solid #ddd;
-      border-radius: 10px;
-      padding: 1.2rem;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-      transition: transform 0.3s, box-shadow 0.3s;
+    .project-card {
+      transition: transform 0.25s, box-shadow 0.25s;
     }
 
-    .project:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
     }
 
-    .dark-mode .project {
-      background-color: #2f2f2f;
-      border: 1px solid #444;
+    .project-card h3 {
+      color: var(--primary);
+    }
+
+    .project-card p {
+      margin-top: 8px;
+    }
+
+    .project-label {
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .contact-info {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    form {
+      max-width: 620px;
+      margin: auto;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 5px;
+      font-weight: 600;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+    }
+
+    input:focus, textarea:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    .submit-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 7px;
+      padding: 12px 24px;
+      margin-top: 15px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .submit-btn:hover {
+      background: var(--accent);
     }
 
     footer {
       text-align: center;
-      padding: 1rem;
+      padding: 25px;
+      color: var(--muted);
       font-size: 0.9rem;
-      color: #8d99ae;
-    }
-
-    img[alt="Profile Picture"] {
-      width: 130px;
-      height: 130px;
-      border-radius: 50%;
-      margin: 1rem auto;
-      display: block;
-      border: 3px solid white;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    img[alt="Profile Picture"]:hover {
-      transform: scale(1.05);
-      box-shadow: 0 0 15px rgba(0,0,0,0.2);
     }
 
     .fade-in {
-      opacity: 0;
-      transform: translateY(20px);
-      animation: fadeInUp 0.8s ease forwards;
+      animation: fadeUp 0.7s ease both;
     }
 
-    @keyframes fadeInUp {
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
       to {
         opacity: 1;
         transform: translateY(0);
       }
     }
 
-    /* Responsive design */
-    @media (max-width: 768px) {
+    @media(max-width: 650px) {
       nav {
-        gap: 1rem;
-        padding: 0.5rem;
+        gap: 13px;
+      }
+
+      nav a {
+        font-size: 0.82rem;
+      }
+
+      header {
+        padding: 45px 15px;
       }
 
       header h1 {
-        font-size: 2rem;
+        font-size: 2.1rem;
       }
 
-      .resume-btn {
-        font-size: 0.95rem;
-        padding: 0.6rem 1.2rem;
+      .headline {
+        font-size: 1rem;
       }
 
       section {
-        padding: 1.2rem;
-        margin: 1rem 1rem;
+        padding: 21px;
       }
 
-      img[alt="Profile Picture"] {
-        width: 100px;
-        height: 100px;
+      .header-links {
+        gap: 12px;
       }
     }
 
-    @media (max-width: 480px) {
-      nav {
-        flex-direction: column;
-        align-items: center;
+    @media(prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
       }
-
-      .theme-toggle {
-        margin-bottom: 0.5rem;
-      }
-
-      header p, .contact p {
-        font-size: 0.9rem;
-      }
-
-      .resume-btn {
-        width: 80%;
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
 </head>
 
 <body>
-  <!-- Navbar -->
+
   <nav>
-    <button class="theme-toggle" onclick="toggleDarkMode()"><span id="theme-icon">🌙</span></button>
+    <button class="theme-toggle" onclick="toggleDarkMode()"
+      aria-label="Toggle dark mode">
+      <span id="theme-icon">🌙</span>
+    </button>
     <a href="#about">About</a>
     <a href="#education">Education</a>
     <a href="#experience">Experience</a>
@@ -286,95 +420,308 @@
     <a href="#contact">Contact</a>
   </nav>
 
-  <!-- Header -->
   <header>
+    <img src="Profile picture (1).png.png"
+      alt="Neha S profile picture" class="profile">
+
     <h1>Neha S</h1>
-    <img src="Profile picture (1).png.png" alt="Profile Picture" />
-    <p>VLSI Enthusiast | ECE @ Yenepoya Institute of Technology | Maven Silicon VLSI Trainee</p>
-    <p>Bengaluru, Karnataka, India</p>
-    <div class="contact">
-      <p>Email: <a href="mailto:nehas04551@gmail.com">nehas04551@gmail.com</a></p>
-      <p>LinkedIn: <a href="https://www.linkedin.com/in/neha-s-28551326a" target="_blank">linkedin.com/in/neha-s-28551326a</a></p>
+
+    <p class="headline">
+      VLSI Design Verification Engineer
+    </p>
+
+    <p class="location">
+      Bengaluru, Karnataka, India
+    </p>
+
+    <div class="header-links">
+      <a href="mailto:nehas04551@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/neha-s-28551326a"
+         target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/neha-s07"
+         target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+
+    <div class="hero-tags">
+      <span>Verilog</span>
+      <span>SystemVerilog</span>
+      <span>UVM</span>
+      <span>SVA</span>
+      <span>Functional Verification</span>
+    </div>
   </header>
 
-  <section id="about" class="fade-in">
-    <h2>About Me</h2>
-    <p>I’m a Bachelor of Engineering student in Electronics and Communication at Yenepoya Institute of Technology.
-      My interests revolve around VLSI design and embedded systems — where I enjoy solving real-world problems using core electronics.
-      I'm passionate about learning, building, and connecting with professionals in the field.</p>
-  </section>
+  <main>
 
-  <section id="education" class="fade-in">
-    <h2>Education</h2>
-    <p><strong>Yenepoya Institute of Technology</strong><br />
-    Bachelor of Engineering (B.E), Electronics & Communication Engineering<br />
-    Oct 2022 – Apr 2026</p>
-  </section>
+    <!-- ABOUT -->
+    <section id="about" class="fade-in">
+      <h2>About Me</h2>
 
-  <section id="experience" class="fade-in">
-    <h2>Experience</h2>
-    <div class="project">
-      <h3>Embedded Systems Intern – Plasmid (MSME)</h3>
-      <p><em>Feb 2025 – Apr 2025</em></p>
-      <ul>
-        <li>Assisted in developing embedded kits using ATmega328P, sensors, buzzers, and LCDs.</li>
-      </ul>
-    </div>
-    <div class="project">
-      <h3>Embedded IoT Intern – Pantech.AI</h3>
-      <p><em>Jan 2024 – Apr 2024</em></p>
-      <ul>
-        <li>Built IoT apps using Arduino and Blynk with cloud alerts and dashboards.</li>
-      </ul>
-    </div>
-  </section>
+      <p>
+        Electronics and Communication Engineering graduate with a
+        strong foundation in digital design and VLSI Design Verification.
+        Experienced in RTL design and functional verification using
+        Verilog and SystemVerilog.
+      </p>
 
-  <section id="skills" class="fade-in">
-    <h2>Skills</h2>
-    <ul>
-      <li>Embedded Systems</li>
-      <li>IoT</li>
-      <li>PCB Design</li>
-      <li>C Programming</li>
-      <li>Arduino, Blynk, Sensors</li>
-    </ul>
-  </section>
+      <p style="margin-top:12px;">
+        Currently undergoing Advanced VLSI Design and Verification
+        training at Maven Silicon, developing skills in UVM,
+        SystemVerilog Assertions (SVA), functional coverage,
+        testbench development, simulation and waveform debugging.
+      </p>
 
-  <section id="projects" class="fade-in">
-    <h2>Projects</h2>
-    <div class="project-grid">
-      <div class="project">
-        <h3>1. Alert System Using IoT</h3>
-        <p>Monitors water quality in real time using TDS sensors + Blynk, with alerts.</p>
+      <p style="margin-top:12px;">
+        Interested in ASIC Design Verification, RTL verification
+        and developing reliable verification environments.
+      </p>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="fade-in">
+      <h2>Education</h2>
+
+      <div class="education-card">
+        <h3>B.E. – Electronics and Communication Engineering</h3>
+        <p>Yenepoya Institute of Technology</p>
+        <p class="muted">
+          Visvesvaraya Technological University | 2022 – 2026
+        </p>
+        <p><strong>CGPA: 8.92</strong></p>
       </div>
-      <div class="project">
-        <h3>2. Smart Glucose Monitor</h3>
-        <p>Non-invasive system using LED and photodiode + safety cutoff.</p>
+
+      <div class="education-card" style="margin-top:22px;">
+        <h3>Pre-University Course (PUC)</h3>
+        <p>Government PU College, Kalasa</p>
+        <p class="muted">2022 | 500/600</p>
       </div>
-      <div class="project">
-        <h3>3. ATmega328P Trainer Kit</h3>
-        <p>Custom embedded kit with sensors, buttons, LCD, and learning modules.</p>
+
+      <div class="education-card" style="margin-top:22px;">
+        <h3>SSLC</h3>
+        <p>Karnataka Public School, Kalasa</p>
+        <p class="muted">2020 | 518/625</p>
       </div>
-    </div>
+    </section>
 
-  <section id="contact" class="fade-in">
-    <h2>Contact Me</h2>
-    <form action="https://formspree.io/f/meozayqr" method="POST" style="max-width: 600px; margin: auto;">
-      <label for="name">Name</label><br>
-      <input type="text" name="name" required style="width: 100%; padding: 0.5rem; margin-bottom: 1rem;"><br>
+    <!-- EXPERIENCE -->
+    <section id="experience" class="fade-in">
+      <h2>Experience & Professional Training</h2>
 
-      <label for="email">Email</label><br>
-      <input type="email" name="_replyto" required style="width: 100%; padding: 0.5rem; margin-bottom: 1rem;"><br>
+      <div class="experience-card">
+        <h3>Advanced VLSI Design and Verification Training</h3>
+        <p><strong>Maven Silicon</strong> | Bengaluru, India</p>
+        <p class="muted">2026 – Present</p>
+        <span class="status">Ongoing</span>
 
-      <label for="message">Message</label><br>
-      <textarea name="message" rows="5" required style="width: 100%; padding: 0.5rem; margin-bottom: 1rem;"></textarea><br>
+        <ul>
+          <li>Undergoing practical training in RTL design,
+            Verilog and SystemVerilog.</li>
+          <li>Developing knowledge of functional verification,
+            testbench architecture and simulation.</li>
+          <li>Learning UVM components, phases, factory and
+            configuration mechanisms.</li>
+          <li>Working on SystemVerilog Assertions (SVA),
+            functional coverage and waveform debugging.</li>
+        </ul>
+      </div>
 
-      <button type="submit" class="resume-btn">Send Message</button>
-    </form>
-  </section>
+      <div class="experience-card">
+        <h3>Design Verification Intern</h3>
+        <p><strong>VLSIMinds – S2C Semiconductors</strong></p>
+        <p class="muted">Internship</p>
+
+        <ul>
+          <li>Gained practical exposure to digital electronics,
+            Verilog and SystemVerilog.</li>
+          <li>Worked with SystemVerilog testbench concepts
+            and verification of digital design modules.</li>
+          <li>Worked on modules including Counter, Comparator,
+            Memory, Power Controller, UART, SPI and Clock Mapper.</li>
+          <li>Used Linux-based EDA workflows and simulation
+            for design verification activities.</li>
+        </ul>
+      </div>
+
+      <div class="experience-card">
+        <h3>Embedded Systems Intern</h3>
+        <p><strong>Plasmid (MSME)</strong></p>
+        <p class="muted">February 2025 – April 2025</p>
+        <ul>
+          <li>Assisted in developing embedded kits using
+            ATmega328P, sensors, buzzers and LCDs.</li>
+        </ul>
+      </div>
+
+      <div class="experience-card">
+        <h3>Embedded IoT Intern</h3>
+        <p><strong>Pantech.AI</strong></p>
+        <p class="muted">January 2024 – April 2024</p>
+        <ul>
+          <li>Developed IoT applications using Arduino and
+            Blynk with cloud alerts and dashboards.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="fade-in">
+      <h2>Technical Skills</h2>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>HDL Languages</h3>
+          <p>Verilog, SystemVerilog</p>
+        </div>
+
+        <div class="skill-card">
+          <h3>Verification</h3>
+          <p>UVM, Testbench Development,
+            Functional Verification, SVA,
+            Functional Coverage</p>
+        </div>
+
+        <div class="skill-card">
+          <h3>Digital Design</h3>
+          <p>Combinational Logic, Sequential Logic,
+            FSM, RTL Design</p>
+        </div>
+
+        <div class="skill-card">
+          <h3>Protocols</h3>
+          <p>AMBA APB, SPI, UART</p>
+        </div>
+
+        <div class="skill-card">
+          <h3>EDA Tools</h3>
+          <p>QuestaSim, Synopsys VCS,
+            ModelSim, Cadence, Vivado</p>
+        </div>
+
+        <div class="skill-card">
+          <h3>Other Tools</h3>
+          <p>Linux, Git, KiCad</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="fade-in">
+      <h2>Projects</h2>
+
+      <div class="project-grid">
+
+        <div class="project-card">
+          <h3>APB-Interfaced SPI Master IP Core</h3>
+          <p class="project-label">
+            RTL Design & Verification | Ongoing
+          </p>
+
+          <p class="muted">
+            Verilog, SystemVerilog | QuestaSim, Synopsys VCS
+          </p>
+
+          <ul>
+            <li>Designed an SPI Master IP Core with an
+              AMBA APB slave interface, integrating control
+              logic, baud rate generator and shift registers.</li>
+            <li>Developing a SystemVerilog testbench to verify
+              SPI communication, APB register operations
+              and data transfers.</li>
+            <li>Working towards UVM-based verification
+              and systematic RTL simulation and debugging.</li>
+          </ul>
+        </div>
+
+        <div class="project-card">
+          <h3>Alert System Using IoT</h3>
+          <p class="project-label">Embedded Systems Project</p>
+          <p>
+            Developed a water quality monitoring system
+            using TDS sensors and Blynk, with real-time
+            monitoring and alerts.
+          </p>
+        </div>
+
+        <div class="project-card">
+          <h3>Smart Glucose Monitor</h3>
+          <p class="project-label">Electronics Project</p>
+          <p>
+            Developed a non-invasive monitoring prototype
+            using an LED and photodiode with a safety cutoff.
+          </p>
+        </div>
+
+        <div class="project-card">
+          <h3>ATmega328P Trainer Kit</h3>
+          <p class="project-label">Embedded Systems Project</p>
+          <p>
+            Worked on a custom embedded trainer kit
+            integrating sensors, buttons, LCD and
+            learning modules.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="fade-in">
+      <h2>Contact Me</h2>
+
+      <div class="contact-info">
+        <p>Interested in VLSI Design Verification opportunities
+          and professional connections.</p>
+        <p style="margin-top:10px;">
+          <strong>Email:</strong>
+          <a href="mailto:nehas04551@gmail.com">
+            nehas04551@gmail.com
+          </a>
+        </p>
+        <p>
+          <strong>LinkedIn:</strong>
+          <a href="https://www.linkedin.com/in/neha-s-28551326a"
+             target="_blank" rel="noopener noreferrer">
+            Connect with me
+          </a>
+        </p>
+      </div>
+
+      <form action="https://formspree.io/f/meozayqr"
+            method="POST">
+
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="_replyto" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message"
+                  rows="5" required></textarea>
+
+        <button type="submit" class="submit-btn">
+          Send Message
+        </button>
+      </form>
+    </section>
+
+  </main>
 
   <footer>
-    &copy; 2025 Neha S. All rights reserved.
+    &copy; 2026 Neha S. All rights reserved.
   </footer>
+
+  <script>
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+
+      const isDark =
+        document.body.classList.contains("dark-mode");
+
+      document.getElementById("theme-icon").textContent =
+        isDark ? "☀️" : "🌙";
+    }
+  </script>
+
 </body>
 </html>
