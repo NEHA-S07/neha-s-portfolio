@@ -1,1583 +1,1174 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1730">
-
-<title>Neha S | Design Verification Engineer</title>
-<meta name="description" content="Neha S - VLSI Design Verification portfolio. Verilog, SystemVerilog, RTL Design, UVM and functional verification.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0b1220">
+<title>Neha S | ASIC Design & Verification Engineer</title>
 
 <style>
 :root {
-  --bg:#f7f9fc;
-  --surface:#fff;
-  --soft:#eef3fa;
-  --text:#17243a;
-  --muted:#66758b;
-  --primary:#2456a6;
-  --primary-dark:#173d7a;
-  --border:#e1e8f1;
-  --nav:rgba(255,255,255,.94);
-  --shadow:0 8px 25px rgba(25,49,83,.055);
+    --bg: #f5f8fc;
+    --card: #ffffff;
+    --text: #17243a;
+    --muted: #64748b;
+    --primary: #1769aa;
+    --primary-light: #e6f2ff;
+    --border: #e2e8f0;
+    --shadow: 0 8px 28px rgba(20,45,75,.07);
 }
 
 body.dark {
-  --bg:#0b1220;
-  --surface:#111c2e;
-  --soft:#18263b;
-  --text:#edf3fc;
-  --muted:#a2b0c4;
-  --primary:#83b2ff;
-  --primary-dark:#a7c9ff;
-  --border:#263750;
-  --nav:rgba(11,18,32,.95);
-  --shadow:0 8px 25px rgba(0,0,0,.18);
+    --bg: #0b1220;
+    --card: #131f32;
+    --text: #edf4ff;
+    --muted: #a3b2c7;
+    --primary: #65b5ff;
+    --primary-light: #172e48;
+    --border: #26364c;
+    --shadow: 0 8px 28px rgba(0,0,0,.2);
 }
 
 * {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  scroll-behavior:smooth;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
 }
 
 body {
-  font-family:'DM Sans',sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  line-height:1.65;
-  transition:background .3s,color .3s;
-}
-
-h1,h2,h3,h4 {
-  font-family:'Manrope',sans-serif;
-  line-height:1.3;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    transition: background .3s, color .3s;
 }
 
 a {
-  color:inherit;
-  text-decoration:none;
-}
-
-img {
-  max-width:100%;
-  display:block;
+    color: inherit;
+    text-decoration: none;
 }
 
 .container {
-  width:min(1120px,90%);
-  margin:auto;
+    width: min(1100px, 91%);
+    margin: auto;
 }
 
 /* NAVIGATION */
 
-header {
-  position:sticky;
-  top:0;
-  z-index:1000;
-  background:var(--nav);
-  backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--border);
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
 }
 
-nav {
-  min-height:65px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
+.nav-content {
+    min-height: 65px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
 }
 
 .logo {
-  font-family:'Manrope',sans-serif;
-  font-size:21px;
-  font-weight:800;
-  letter-spacing:-.7px;
-}
-
-.logo span,.hero h1 span {
-  color:var(--primary);
+    font-size: 22px;
+    font-weight: 750;
+    color: var(--primary);
+    letter-spacing: .5px;
 }
 
 .nav-links {
-  display:flex;
-  align-items:center;
-  gap:23px;
-  list-style:none;
+    display: flex;
+    align-items: center;
+    gap: 23px;
 }
 
 .nav-links a {
-  font-size:13px;
-  font-weight:600;
-  color:var(--muted);
-  transition:color .2s;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    transition: color .2s;
 }
 
 .nav-links a:hover {
-  color:var(--primary);
+    color: var(--primary);
 }
 
-.nav-actions {
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-
-.theme-toggle,.menu-toggle {
-  border:1px solid var(--border);
-  background:var(--surface);
-  color:var(--text);
-  cursor:pointer;
-  border-radius:50%;
-  width:36px;
-  height:36px;
-  font-size:16px;
-  transition:background .2s,transform .2s;
-}
-
-.theme-toggle:hover {
-  transform:rotate(15deg);
-}
-
-.menu-toggle {
-  display:none;
-  border-radius:8px;
+.theme-btn {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    padding: 7px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
 }
 
 /* HERO */
 
 .hero {
-  padding:70px 0 62px;
-  background:
-    radial-gradient(circle at 85% 20%,rgba(71,130,220,.11),transparent 30%),
-    radial-gradient(circle at 5% 90%,rgba(71,130,220,.07),transparent 28%);
+    padding: 65px 0 55px;
+    background: linear-gradient(135deg, var(--primary-light), var(--bg));
 }
 
 .hero-content {
-  display:grid;
-  grid-template-columns:1.4fr .8fr;
-  align-items:center;
-  gap:50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
 }
 
-.eyebrow {
-  display:inline-flex;
-  align-items:center;
-  gap:9px;
-  padding:6px 12px;
-  border-radius:30px;
-  background:var(--soft);
-  color:var(--primary);
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:1px;
-  margin-bottom:17px;
+.hero-text {
+    flex: 1;
 }
 
-.eyebrow:before {
-  content:"";
-  width:7px;
-  height:7px;
-  background:#36a875;
-  border-radius:50%;
+.hero-text .intro {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
 }
 
 .hero h1 {
-  font-size:clamp(38px,5.3vw,60px);
-  letter-spacing:-2.2px;
-  font-weight:800;
-  margin-bottom:8px;
+    font-size: clamp(35px, 5vw, 52px);
+    line-height: 1.2;
+    margin: 12px 0;
+    letter-spacing: -.8px;
 }
 
-.hero-role {
-  font-family:'Manrope',sans-serif;
-  font-size:clamp(17px,2vw,21px);
-  font-weight:700;
-  color:var(--muted);
-  margin-bottom:15px;
+.hero h2 {
+    font-size: 20px;
+    color: var(--primary);
+    font-weight: 650;
+    margin-bottom: 15px;
 }
 
-.hero-description {
-  max-width:630px;
-  color:var(--muted);
-  font-size:14px;
-  margin-bottom:22px;
-}
-
-.hero-buttons {
-  display:flex;
-  flex-wrap:wrap;
-  gap:11px;
-}
-
-.btn {
-  display:inline-flex;
-  justify-content:center;
-  align-items:center;
-  gap:8px;
-  padding:10px 19px;
-  border-radius:8px;
-  font-size:13px;
-  font-weight:700;
-  border:1px solid var(--primary);
-  transition:background .25s,transform .25s,box-shadow .25s;
-}
-
-.btn-primary {
-  background:var(--primary);
-  color:white;
-}
-
-.btn-primary:hover {
-  background:var(--primary-dark);
-  transform:translateY(-2px);
-  box-shadow:0 5px 15px rgba(36,86,166,.18);
-}
-
-.btn-outline {
-  color:var(--primary);
-}
-
-.btn-outline:hover {
-  background:var(--soft);
-  transform:translateY(-2px);
+.hero p {
+    color: var(--muted);
+    max-width: 640px;
+    font-size: 15px;
 }
 
 .hero-location {
-  display:flex;
-  align-items:center;
-  gap:7px;
-  color:var(--muted);
-  font-size:12px;
-  margin-top:17px;
+    margin-top: 13px;
+    font-size: 14px;
+    color: var(--muted);
 }
 
-.hero-image-wrap {
-  display:flex;
-  justify-content:center;
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 23px;
 }
 
-.hero-image-frame {
-  width:250px;
-  height:295px;
-  border-radius:20px;
-  padding:8px;
-  background:var(--surface);
-  border:1px solid var(--border);
-  box-shadow:var(--shadow);
-  transform:rotate(2deg);
-  overflow:hidden;
-  transition:transform .35s;
+.btn {
+    display: inline-block;
+    padding: 10px 19px;
+    border-radius: 7px;
+    background: var(--primary);
+    color: white;
+    font-size: 14px;
+    font-weight: 650;
+    border: 1px solid var(--primary);
+    transition: transform .2s, opacity .2s;
 }
 
-.hero-image-frame:hover {
-  transform:rotate(0deg) translateY(-4px);
+.btn:hover {
+    transform: translateY(-2px);
+    opacity: .9;
 }
 
-.hero-image-frame img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  border-radius:14px;
-  transform:rotate(-2deg);
+.btn-outline {
+    background: transparent;
+    color: var(--primary);
 }
 
-.image-fallback {
-  display:none;
-  width:100%;
-  height:100%;
-  place-items:center;
-  text-align:center;
-  padding:15px;
-  color:var(--muted);
-  background:var(--soft);
-  border-radius:12px;
-  font-size:13px;
+.profile-img {
+    width: 210px;
+    height: 210px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    border: 5px solid var(--card);
+    box-shadow: var(--shadow);
 }
 
-/* SECTIONS */
+/* GENERAL SECTIONS */
 
 section {
-  padding:53px 0;
-  scroll-margin-top:65px;
-}
-
-.section-heading {
-  margin-bottom:23px;
-}
-
-.section-kicker {
-  color:var(--primary);
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  margin-bottom:5px;
+    padding: 38px 0;
 }
 
 .section-title {
-  font-size:clamp(25px,3vw,32px);
-  letter-spacing:-.8px;
-  margin-bottom:6px;
+    font-size: 25px;
+    font-weight: 750;
+    margin-bottom: 22px;
+    position: relative;
 }
 
-.section-subtitle {
-  max-width:650px;
-  color:var(--muted);
-  font-size:13px;
+.section-title::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 3px;
+    background: var(--primary);
+    margin-top: 7px;
+    border-radius: 5px;
 }
 
-/* ABOUT */
-
-.about-grid {
-  display:grid;
-  grid-template-columns:1.3fr .7fr;
-  gap:17px;
+.section-intro {
+    color: var(--muted);
+    margin-top: -12px;
+    margin-bottom: 20px;
+    font-size: 14px;
 }
 
-.about-card,.info-card,.training-card,
-.project-card,.education-card,.skill-card {
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:15px;
-  box-shadow:var(--shadow);
+/* CARDS */
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 21px;
+    box-shadow: var(--shadow);
+    transition: transform .25s, border-color .25s;
 }
 
-.about-card {
-  padding:23px 25px;
+.card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
 }
 
-.about-card p {
-  color:var(--muted);
-  font-size:13px;
-  margin-bottom:10px;
+.card h3 {
+    font-size: 17px;
+    margin-bottom: 7px;
 }
 
-.about-card p:last-child {
-  margin-bottom:0;
+.card p {
+    font-size: 14px;
+    color: var(--muted);
 }
-
-.info-card {
-  padding:22px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  gap:13px;
-}
-
-.info-item small {
-  display:block;
-  color:var(--muted);
-  font-size:10px;
-  text-transform:uppercase;
-  letter-spacing:1px;
-  margin-bottom:2px;
-}
-
-.info-item strong {
-  font-size:13px;
-}
-
-/* EDUCATION */
-
-.education-list {
-  display:grid;
-  gap:11px;
-}
-
-.education-card {
-  padding:17px 22px;
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-}
-
-.education-card h3 {
-  font-size:15px;
-  margin-bottom:3px;
-}
-
-.education-card p {
-  color:var(--muted);
-  font-size:12px;
-}
-
-.education-date {
-  color:var(--primary);
-  font-size:12px;
-  font-weight:700;
-  white-space:nowrap;
-}
-
-.education-score {
-  display:inline-block;
-  margin-top:6px;
-  padding:3px 9px;
-  border-radius:5px;
-  background:var(--soft);
-  color:var(--primary);
-  font-size:11px;
-  font-weight:700;
-}
-
-/* TRAINING */
 
 .training-card {
-  padding:22px;
-  display:grid;
-  grid-template-columns:78px 1fr;
-  gap:19px;
-  align-items:start;
+    border-left: 4px solid var(--primary);
 }
 
-.training-logo {
-  width:75px;
-  height:75px;
-  border-radius:10px;
-  border:1px solid var(--border);
-  background:#fff;
-  display:grid;
-  place-items:center;
-  padding:8px;
-  overflow:hidden;
-}
-
-.training-logo img {
-  max-width:100%;
-  max-height:100%;
-  object-fit:contain;
-}
-
-.training-card h3 {
-  font-size:17px;
-  margin-bottom:4px;
-}
-
-.training-meta {
-  color:var(--primary);
-  font-size:12px;
-  font-weight:700;
-  margin-bottom:8px;
-}
-
-.training-card p {
-  color:var(--muted);
-  font-size:13px;
-}
-
-.training-topics,.skill-tags,.project-tech {
-  display:flex;
-  flex-wrap:wrap;
-  gap:7px;
-  margin-top:12px;
-}
-
-.tag {
-  display:inline-block;
-  padding:5px 9px;
-  border-radius:5px;
-  background:var(--soft);
-  color:var(--primary);
-  font-size:10px;
-  font-weight:700;
+.date {
+    color: var(--primary);
+    font-weight: 650;
+    font-size: 13px;
 }
 
 /* SKILLS */
 
 .skills-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:13px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
 }
 
 .skill-card {
-  padding:18px;
-  transition:transform .25s,border-color .25s,box-shadow .25s;
-}
-
-.skill-card:hover {
-  transform:translateY(-4px);
-  border-color:var(--primary);
-  box-shadow:var(--shadow);
+    padding: 16px 19px;
 }
 
 .skill-card h3 {
-  font-size:14px;
-  margin-bottom:11px;
+    color: var(--primary);
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.skill-card p {
+    font-size: 14px;
+}
+
+/* EDUCATION */
+
+.education-list {
+    display: grid;
+    gap: 13px;
+}
+
+.education-card {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: center;
+}
+
+.education-card h3 {
+    margin-bottom: 3px;
+}
+
+.education-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.education-score {
+    color: var(--primary);
+    font-weight: 700;
+    white-space: nowrap;
+    font-size: 14px;
 }
 
 /* PROJECTS */
 
 .projects-grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:16px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
 }
 
 .project-card {
-  overflow:hidden;
-  transition:transform .28s,border-color .28s,box-shadow .28s;
-}
-
-.project-card:hover {
-  transform:translateY(-4px);
-  border-color:var(--primary);
-  box-shadow:0 13px 30px rgba(25,49,83,.10);
+    overflow: hidden;
+    padding: 0;
 }
 
 .project-content {
-  padding:20px;
-}
-
-.project-number {
-  font-size:10px;
-  font-weight:800;
-  color:var(--primary);
-  letter-spacing:1.5px;
-  margin-bottom:7px;
+    padding: 19px;
 }
 
 .project-card h3 {
-  font-size:16px;
-  margin-bottom:8px;
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+.project-card .project-date {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
 }
 
 .project-card p {
-  color:var(--muted);
-  font-size:12px;
-  margin-bottom:11px;
+    margin: 9px 0;
 }
 
 .project-card ul {
-  padding-left:17px;
-  color:var(--muted);
-  font-size:12px;
-  margin-bottom:12px;
+    padding-left: 18px;
+    margin: 10px 0;
 }
 
 .project-card li {
-  margin-bottom:4px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 5px;
 }
 
-.project-status {
-  display:inline-block;
-  padding:4px 9px;
-  border-radius:5px;
-  background:var(--soft);
-  color:var(--primary);
-  font-size:10px;
-  font-weight:700;
-  margin-bottom:9px;
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 13px;
 }
 
-.gallery-label {
-  font-size:10px;
-  font-weight:800;
-  color:var(--muted);
-  letter-spacing:1px;
-  text-transform:uppercase;
-  margin:15px 0 8px;
+.tag {
+    font-size: 11px;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 4px 9px;
+    border-radius: 5px;
+    font-weight: 650;
 }
 
-.project-gallery {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:7px;
+/* PROJECT GALLERY */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+    padding: 12px;
 }
 
-.gallery-item {
-  position:relative;
-  height:105px;
-  border-radius:7px;
-  overflow:hidden;
-  background:var(--soft);
-  border:1px solid var(--border);
-  cursor:pointer;
+.gallery img {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    cursor: zoom-in;
+    transition: transform .2s;
 }
 
-.gallery-item img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  transition:transform .3s;
+.gallery img:hover {
+    transform: scale(1.025);
 }
 
-.gallery-item:hover img {
-  transform:scale(1.07);
+.gallery img.single {
+    grid-column: 1 / -1;
+    height: 190px;
 }
 
-.gallery-item .image-fallback {
-  position:absolute;
-  inset:0;
-  font-size:10px;
+.image-caption {
+    font-size: 11px;
+    color: var(--muted);
+    padding: 0 12px 8px;
 }
 
 /* CONTACT */
 
-.contact-wrapper {
-  display:grid;
-  grid-template-columns:.85fr 1.15fr;
-  gap:17px;
+.contact-card {
+    text-align: center;
+    padding: 28px;
 }
 
-.contact-info,.contact-form {
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:23px;
-  box-shadow:var(--shadow);
+.contact-card p {
+    color: var(--muted);
+    margin-bottom: 17px;
 }
 
-.contact-info h3,.contact-form h3 {
-  font-size:16px;
-  margin-bottom:9px;
+.contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 17px;
 }
 
-.contact-detail {
-  margin-bottom:13px;
+.contact-links a {
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 650;
 }
 
-.contact-detail small {
-  display:block;
-  color:var(--muted);
-  font-size:10px;
-  margin-bottom:2px;
+.contact-form {
+    max-width: 580px;
+    margin: 24px auto 0;
+    display: grid;
+    gap: 12px;
 }
 
-.contact-detail a,.contact-detail span {
-  font-size:12px;
-  font-weight:600;
-  overflow-wrap:anywhere;
-}
-
-.contact-form input,.contact-form textarea {
-  width:100%;
-  padding:11px 13px;
-  margin-bottom:10px;
-  border:1px solid var(--border);
-  border-radius:7px;
-  background:var(--bg);
-  color:var(--text);
-  font:inherit;
-  font-size:12px;
-  outline:none;
-}
-
-.contact-form input:focus,.contact-form textarea:focus {
-  border-color:var(--primary);
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 7px;
+    font: inherit;
+    font-size: 14px;
 }
 
 .contact-form textarea {
-  min-height:110px;
-  resize:vertical;
+    min-height: 110px;
+    resize: vertical;
 }
 
 .contact-form button {
-  cursor:pointer;
+    cursor: pointer;
+    border: none;
+    justify-self: center;
 }
 
 /* FOOTER */
 
 footer {
-  border-top:1px solid var(--border);
-  padding:19px 0;
-  text-align:center;
-  color:var(--muted);
-  font-size:11px;
+    padding: 19px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
 }
 
-/* LIGHTBOX */
-
-.lightbox {
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:2000;
-  background:rgba(5,10,20,.94);
-  justify-content:center;
-  align-items:center;
-  padding:25px;
-}
-
-.lightbox.active {
-  display:flex;
-  animation:fadeIn .2s ease;
-}
-
-.lightbox img {
-  max-width:90%;
-  max-height:85vh;
-  object-fit:contain;
-  border-radius:8px;
-}
-
-.lightbox-close {
-  position:absolute;
-  top:17px;
-  right:25px;
-  color:#fff;
-  font-size:35px;
-  cursor:pointer;
-  background:none;
-  border:none;
-}
-
-/* SCROLL ANIMATION */
+/* ANIMATIONS */
 
 .reveal {
-  opacity:0;
-  transform:translateY(18px);
-  transition:opacity .65s ease,transform .65s ease;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .6s ease, transform .6s ease;
 }
 
 .reveal.visible {
-  opacity:1;
-  transform:translateY(0);
+    opacity: 1;
+    transform: translateY(0);
 }
 
-@keyframes fadeIn {
-  from {opacity:0;}
-  to {opacity:1;}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+
+/* IMAGE VIEWER */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.9);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    cursor: zoom-out;
+}
+
+.lightbox img {
+    max-width: 95%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 5px;
 }
 
 /* RESPONSIVE */
 
-@media(max-width:850px) {
-  .nav-links {gap:13px;}
-  .hero-content {gap:28px;}
-  .skills-grid {grid-template-columns:repeat(2,1fr);}
+@media(max-width: 800px) {
+    .nav-links {
+        gap: 11px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero-content {
+        gap: 20px;
+    }
+
+    .profile-img {
+        width: 165px;
+        height: 165px;
+    }
 }
 
-@media(max-width:700px) {
-  .menu-toggle {display:block;}
+@media(max-width: 650px) {
+    .nav-content {
+        flex-wrap: wrap;
+        padding: 10px 0;
+    }
 
-  .nav-links {
-    display:none;
-    position:absolute;
-    top:65px;
-    left:0;
-    width:100%;
-    padding:18px 5%;
-    background:var(--surface);
-    border-bottom:1px solid var(--border);
-    flex-direction:column;
-    align-items:flex-start;
-    gap:14px;
-  }
+    .nav-links {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        padding: 5px 0;
+        justify-content: flex-start;
+    }
 
-  .nav-links.active {display:flex;}
+    .hero {
+        padding: 40px 0;
+    }
 
-  .hero {padding:50px 0;}
+    .hero-content {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
 
-  .hero-content {
-    grid-template-columns:1fr;
-    text-align:center;
-    gap:24px;
-  }
+    .hero-buttons {
+        justify-content: center;
+    }
 
-  .hero-description {
-    margin-left:auto;
-    margin-right:auto;
-  }
+    .hero p {
+        margin: auto;
+    }
 
-  .hero-buttons,.hero-location {
-    justify-content:center;
-  }
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
 
-  .hero-image-wrap {grid-row:1;}
+    .education-card {
+        align-items: flex-start;
+    }
 
-  .hero-image-frame {
-    width:205px;
-    height:240px;
-  }
-
-  .about-grid,.contact-wrapper,.projects-grid {
-    grid-template-columns:1fr;
-  }
-
-  .training-card {
-    grid-template-columns:1fr;
-  }
-
-  .education-card {
-    flex-direction:column;
-    gap:5px;
-  }
-
-  section {padding:40px 0;}
-}
-
-@media(max-width:480px) {
-  .skills-grid {grid-template-columns:1fr;}
-  .gallery-item {height:90px;}
-  .hero h1 {letter-spacing:-1.5px;}
-  .about-card,.info-card,.training-card,
-  .project-content,.contact-info,.contact-form {
-    padding:17px;
-  }
-}
-
-/* REDUCED MOTION ACCESSIBILITY */
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    scroll-behavior:auto !important;
-    animation-duration:.01ms !important;
-    transition-duration:.01ms !important;
-  }
-
-  .reveal {
-    opacity:1;
-    transform:none;
-  }
+    section {
+        padding: 28px 0;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-<nav class="container">
-  <a href="#home" class="logo">NEHA S<span>.</span></a>
+<!-- NAVIGATION -->
 
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#home">Home</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#training">Training</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
+<nav>
+    <div class="container nav-content">
 
-  <div class="nav-actions">
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">☾</button>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
-  </div>
+        <a href="#home" class="logo">Neha S.</a>
+
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#training">Training</a>
+            <a href="#skills">Skills</a>
+            <a href="#education">Education</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">
+            ☾
+        </button>
+
+    </div>
 </nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+    <div class="container hero-content">
+
+        <div class="hero-text">
+
+            <div class="intro">Hello, I'm</div>
+
+            <h1>Neha S</h1>
+
+            <h2>ASIC Design & Verification Engineer</h2>
+
+            <p>
+                Electronics and Communication Engineering graduate
+                with an interest in RTL design and functional verification.
+                Working with Verilog, SystemVerilog, digital design,
+                and UVM-based verification methodologies.
+            </p>
+
+            <div class="hero-location">
+                Bangalore, Karnataka, India
+            </div>
+
+            <div class="hero-buttons">
+                <a href="Neha_S_Resume.pdf" target="_blank" rel="noopener"
+                   class="btn">View Resume</a>
+
+                <a href="Neha_S_Resume.pdf" download
+                   class="btn btn-outline">Download Resume</a>
+            </div>
+
+        </div>
+
+        <img
+            src="Profile picture (1).png.png"
+            alt="Neha S"
+            class="profile-img"
+        >
+
+    </div>
 </header>
 
 <main>
 
-<!-- HERO -->
-
-<section class="hero" id="home">
-<div class="container hero-content">
-
-  <div class="reveal">
-    <div class="eyebrow">VLSI DESIGN & VERIFICATION</div>
-
-    <h1>Hi, I'm <span>Neha S.</span></h1>
-
-    <div class="hero-role">Aspiring Design Verification Engineer</div>
-
-    <p class="hero-description">
-      Electronics and Communication Engineering graduate focused on RTL design and functional verification. Interested in developing reliable digital systems through Verilog, SystemVerilog, testbench development and simulation-based verification.
-    </p>
-
-    <div class="hero-buttons">
-      <a href="#projects" class="btn btn-primary">Explore Projects →</a>
-      <a href="NehaS_Resume.pdf" class="btn btn-outline" target="_blank" rel="noopener">View Resume ↗</a>
-    </div>
-
-    <div class="hero-location">
-      <span>⌖</span>
-      Bangalore, Karnataka, India
-    </div>
-  </div>
-
-  <div class="hero-image-wrap reveal">
-    <div class="hero-image-frame">
-      <img src="Profile%20picture%20(1).png.png"
-           alt="Neha S professional profile picture"
-           onerror="imageFallback(this)">
-      <div class="image-fallback">Profile picture unavailable</div>
-    </div>
-  </div>
-
-</div>
-</section>
-
 <!-- ABOUT -->
 
 <section id="about">
-<div class="container">
+    <div class="container reveal">
 
-  <div class="section-heading reveal">
-    <div class="section-kicker">Introduction</div>
-    <h2 class="section-title">About Me</h2>
-    <p class="section-subtitle">A little about my background and technical interests.</p>
-  </div>
+        <h2 class="section-title">About Me</h2>
 
-  <div class="about-grid">
-    <div class="about-card reveal">
-      <p>
-        I am an Electronics and Communication Engineering graduate with a strong interest in VLSI Design Verification and digital hardware development.
-      </p>
+        <div class="card">
+            <p>
+                I am an Electronics and Communication Engineering graduate
+                interested in ASIC Design and Design Verification.
+                My technical interests include RTL development,
+                SystemVerilog testbench development, simulation,
+                waveform debugging, and functional verification.
 
-      <p>
-        My technical experience includes RTL design and functional verification using Verilog and SystemVerilog. I have worked on digital modules such as counters, comparators, memories, UART and SPI-related designs, along with testbench development, simulation and waveform analysis.
-      </p>
+                I enjoy understanding digital design concepts and
+                developing verification environments for hardware designs.
+            </p>
+        </div>
 
-      <p>
-        I am currently strengthening my verification skills through advanced VLSI training, with a focus on SystemVerilog, assertions, functional coverage and UVM-based verification.
-      </p>
     </div>
-
-    <div class="info-card reveal">
-      <div class="info-item">
-        <small>Career Focus</small>
-        <strong>VLSI Design Verification</strong>
-      </div>
-
-      <div class="info-item">
-        <small>Location</small>
-        <strong>Bangalore, Karnataka, India</strong>
-      </div>
-
-      <div class="info-item">
-        <small>Education</small>
-        <strong>B.E. Electronics & Communication</strong>
-      </div>
-
-      <div class="info-item">
-        <small>Technical Interests</small>
-        <strong>RTL Design · Functional Verification</strong>
-      </div>
-    </div>
-  </div>
-</div>
 </section>
 
-<!-- EDUCATION -->
-
-<section id="education">
-<div class="container">
-
-  <div class="section-heading reveal">
-    <div class="section-kicker">Academic Background</div>
-    <h2 class="section-title">Education</h2>
-  </div>
-
-  <div class="education-list">
-
-    <div class="education-card reveal">
-      <div>
-        <h3>B.E. – Electronics and Communication Engineering</h3>
-        <p>Yenepoya Institute of Technology</p>
-        <p>Visvesvaraya Technological University</p>
-        <span class="education-score">8.92 CGPA</span>
-      </div>
-      <div class="education-date">2022 – 2026</div>
-    </div>
-
-    <div class="education-card reveal">
-      <div>
-        <h3>Pre-University Course (PUC)</h3>
-        <p>Government PU College, Kalasa</p>
-        <span class="education-score">500 / 600</span>
-      </div>
-      <div class="education-date">2022</div>
-    </div>
-
-    <div class="education-card reveal">
-      <div>
-        <h3>SSLC</h3>
-        <p>Karnataka Public School, Kalasa</p>
-        <span class="education-score">518 / 625</span>
-      </div>
-      <div class="education-date">2020</div>
-    </div>
-
-  </div>
-</div>
-</section>
-
-<!-- PROFESSIONAL TRAINING -->
+<!-- TRAINING -->
 
 <section id="training">
-<div class="container">
+    <div class="container reveal">
 
-  <div class="section-heading reveal">
-    <div class="section-kicker">Professional Development</div>
-    <h2 class="section-title">Professional Training</h2>
-  </div>
+        <h2 class="section-title">Professional Training</h2>
 
-  <div class="training-card reveal">
+        <div class="card training-card">
 
-    <div class="training-logo">
-      <img src="maven_logo.png"
-           alt="Maven Silicon logo"
-           onerror="imageFallback(this)">
-      <div class="image-fallback">Maven Silicon</div>
+            <div class="date">2026 – Present</div>
+
+            <h3>Advanced VLSI Design and Verification</h3>
+
+            <p><strong>Maven Silicon Softech Pvt. Ltd.</strong> · Bangalore</p>
+
+            <ul>
+                <li>Hands-on training in RTL design, Verilog, and SystemVerilog.</li>
+                <li>SystemVerilog testbench architecture and UVM components.</li>
+                <li>UVM sequences, phases, factory, and configuration mechanisms.</li>
+                <li>SystemVerilog Assertions, functional coverage, and waveform debugging.</li>
+            </ul>
+
+        </div>
+
     </div>
-
-    <div>
-      <h3>Advanced VLSI Design and Verification</h3>
-
-      <div class="training-meta">
-        Maven Silicon · Bengaluru, India · 2026 – Present
-      </div>
-
-      <p>
-        Undergoing advanced training focused on digital design, RTL development and functional verification methodologies. Building practical knowledge through design exercises, testbench development and simulation-based verification.
-      </p>
-
-      <div class="training-topics">
-        <span class="tag">Verilog</span>
-        <span class="tag">SystemVerilog</span>
-        <span class="tag">UVM</span>
-        <span class="tag">SVA</span>
-        <span class="tag">Functional Coverage</span>
-        <span class="tag">RTL Verification</span>
-      </div>
-    </div>
-
-  </div>
-</div>
 </section>
 
 <!-- SKILLS -->
 
 <section id="skills">
-<div class="container">
+    <div class="container reveal">
 
-  <div class="section-heading reveal">
-    <div class="section-kicker">Technical Expertise</div>
-    <h2 class="section-title">Skills & Technologies</h2>
-    <p class="section-subtitle">Tools, languages and concepts used in my design and verification work.</p>
-  </div>
+        <h2 class="section-title">Technical Skills</h2>
 
-  <div class="skills-grid">
+        <div class="skills-grid">
 
-    <div class="skill-card reveal">
-      <h3>HDL & Programming</h3>
-      <div class="skill-tags">
-        <span class="tag">Verilog</span>
-        <span class="tag">SystemVerilog</span>
-        <span class="tag">C</span>
-      </div>
+            <div class="card skill-card">
+                <h3>Hardware Description Languages</h3>
+                <p>Verilog, SystemVerilog</p>
+            </div>
+
+            <div class="card skill-card">
+                <h3>EDA Tools</h3>
+                <p>QuestaSim, ModelSim, Cadence Xcelium, Synopsys VCS</p>
+            </div>
+
+            <div class="card skill-card">
+                <h3>Verification Methodologies</h3>
+                <p>RTL Verification, Testbench Development, UVM, SVA, Functional Coverage, Waveform Debugging</p>
+            </div>
+
+            <div class="card skill-card">
+                <h3>Digital Design</h3>
+                <p>Combinational and Sequential Logic, FSM, Counters, Memories</p>
+            </div>
+
+            <div class="card skill-card">
+                <h3>Protocols</h3>
+                <p>UART, SPI, APB</p>
+            </div>
+
+            <div class="card skill-card">
+                <h3>Platforms & Environment</h3>
+                <p>ATmega328P, Arduino, Linux</p>
+            </div>
+
+        </div>
+
     </div>
+</section>
 
-    <div class="skill-card reveal">
-      <h3>Verification</h3>
-      <div class="skill-tags">
-        <span class="tag">Testbench Development</span>
-        <span class="tag">UVM</span>
-        <span class="tag">SVA</span>
-        <span class="tag">Functional Coverage</span>
-        <span class="tag">Waveform Debugging</span>
-      </div>
+<!-- EDUCATION -->
+
+<section id="education">
+    <div class="container reveal">
+
+        <h2 class="section-title">Education</h2>
+
+        <div class="education-list">
+
+            <div class="card education-card">
+                <div>
+                    <h3>B.E. – Electronics and Communication Engineering</h3>
+                    <p>Yenepoya Institute of Technology, VTU, Moodbidri</p>
+                    <span class="date">2022 – 2026</span>
+                </div>
+                <div class="education-score">8.92 CGPA</div>
+            </div>
+
+            <div class="card education-card">
+                <div>
+                    <h3>Pre-University Course (PUC)</h3>
+                    <p>Government PU College, Kalasa</p>
+                    <span class="date">2022</span>
+                </div>
+                <div class="education-score">83.33%</div>
+            </div>
+
+            <div class="card education-card">
+                <div>
+                    <h3>SSLC</h3>
+                    <p>Karnataka Public School, Kalasa</p>
+                    <span class="date">2020</span>
+                </div>
+                <div class="education-score">82.88%</div>
+            </div>
+
+        </div>
+
     </div>
-
-    <div class="skill-card reveal">
-      <h3>Digital Design</h3>
-      <div class="skill-tags">
-        <span class="tag">RTL Design</span>
-        <span class="tag">Combinational Logic</span>
-        <span class="tag">Sequential Logic</span>
-        <span class="tag">FSM</span>
-      </div>
-    </div>
-
-    <div class="skill-card reveal">
-      <h3>EDA Tools</h3>
-      <div class="skill-tags">
-        <span class="tag">QuestaSim</span>
-        <span class="tag">Synopsys VCS</span>
-        <span class="tag">Verdi</span>
-        <span class="tag">Cadence Xcelium</span>
-        <span class="tag">Vivado</span>
-      </div>
-    </div>
-
-    <div class="skill-card reveal">
-      <h3>Protocols & Interfaces</h3>
-      <div class="skill-tags">
-        <span class="tag">APB</span>
-        <span class="tag">SPI</span>
-        <span class="tag">UART</span>
-      </div>
-    </div>
-
-    <div class="skill-card reveal">
-      <h3>Development Environment</h3>
-      <div class="skill-tags">
-        <span class="tag">Linux</span>
-        <span class="tag">KiCad</span>
-        <span class="tag">Arduino IDE</span>
-      </div>
-    </div>
-
-  </div>
-</div>
 </section>
 
 <!-- PROJECTS -->
 
 <section id="projects">
-<div class="container">
+    <div class="container reveal">
 
-  <div class="section-heading reveal">
-    <div class="section-kicker">Selected Work</div>
-    <h2 class="section-title">Projects</h2>
-    <p class="section-subtitle">
-      A selection of my RTL design, functional verification and hardware development projects.
-    </p>
-  </div>
+        <h2 class="section-title">Projects</h2>
 
-  <div class="projects-grid">
-
-    <!-- PROJECT 1 -->
-
-    <article class="project-card reveal">
-      <div class="project-content">
-
-        <div class="project-number">PROJECT 01</div>
-        <span class="project-status">Ongoing</span>
-
-        <h3>APB-Interfaced SPI Master IP Core RTL Design and Verification</h3>
-
-        <p>
-          Design and verification of an SPI Master IP Core integrated with an AMBA APB slave interface.
+        <p class="section-intro">
+            Selected RTL design, verification, and hardware development projects.
         </p>
 
-        <ul>
-          <li>Designed the SPI Master architecture with APB slave interface, control logic, baud rate generator and shift registers.</li>
-          <li>Developing SystemVerilog testbench components to verify SPI communication, APB register operations and data transfers.</li>
-          <li>Working towards UVM-based verification and simulation debugging.</li>
-        </ul>
+        <div class="projects-grid">
 
-        <div class="gallery-label">Project Preview</div>
+            <!-- SPI PROJECT -->
 
-        <div class="project-gallery">
-          <div class="gallery-item">
-            <img src="SPI_project.png" alt="SPI Master IP Core project output"
-                 loading="lazy" onerror="imageFallback(this)">
-            <div class="image-fallback">SPI project output</div>
-          </div>
+            <article class="card project-card">
+
+                <div class="gallery">
+                    <img class="single"
+                         src="SPI_project.png"
+                         alt="APB SPI Master project output">
+                </div>
+
+                <div class="image-caption">SPI Master project output</div>
+
+                <div class="project-content">
+
+                    <div class="project-date">ONGOING</div>
+
+                    <h3>APB-Interfaced SPI Master IP Core RTL Design and Verification</h3>
+
+                    <p>
+                        Design and verification of an SPI Master IP Core
+                        with an AMBA APB slave interface.
+                    </p>
+
+                    <ul>
+                        <li>Designed control logic, baud rate generator, and shift registers.</li>
+                        <li>Implemented 8-bit data transfers and 3-bit APB addressing.</li>
+                        <li>Developed a Verilog testbench for SPI communication and APB register operations.</li>
+                        <li>Developing UVM-based verification components and test scenarios.</li>
+                    </ul>
+
+                    <div class="project-tags">
+                        <span class="tag">Verilog</span>
+                        <span class="tag">SystemVerilog</span>
+                        <span class="tag">APB</span>
+                        <span class="tag">SPI</span>
+                        <span class="tag">UVM</span>
+                        <span class="tag">QuestaSim</span>
+                    </div>
+
+                </div>
+            </article>
+
+            <!-- S2C PERIPHERAL PROJECT -->
+
+            <article class="card project-card">
+
+                <div class="gallery">
+
+                    <img src="S2C_counter.png"
+                         alt="S2C Counter output">
+
+                    <img src="s2c_counter_code.png"
+                         alt="S2C Counter code">
+
+                    <img src="s2c_comp_code.png"
+                         alt="S2C Comparator code">
+
+                    <img src="s2c_comp_wave.png"
+                         alt="S2C Comparator waveform">
+
+                    <img src="s2c_comp_o_p.png"
+                         alt="S2C Comparator output">
+
+                    <img src="s2c_memory_code.png"
+                         alt="S2C Memory code">
+
+                    <img src="s2c_memory_wave.png"
+                         alt="S2C Memory waveform">
+
+                    <img src="s2c_memory.png"
+                         alt="S2C Memory output">
+
+                </div>
+
+                <div class="image-caption">
+                    Counter, Comparator and Memory – Code, Waveforms and Simulation Outputs
+                </div>
+
+                <div class="project-content">
+
+                    <div class="project-date">2026</div>
+
+                    <h3>S2C Peripheral Modules – Counter, Comparator and Memory RTL Design and Verification</h3>
+
+                    <p>
+                        RTL design and functional verification of
+                        digital modules during the S2C Design Verification internship.
+                    </p>
+
+                    <ul>
+                        <li>Developed a configurable Counter supporting counting, reset, overflow, and interrupt generation.</li>
+                        <li>Verified a 32-bit Comparator for match detection and interrupt generation.</li>
+                        <li>Developed synchronous Memory RTL and testbench components for read/write operations and data integrity.</li>
+                        <li>Performed simulation and waveform debugging across executed verification scenarios.</li>
+                    </ul>
+
+                    <div class="project-tags">
+                        <span class="tag">Verilog</span>
+                        <span class="tag">SystemVerilog</span>
+                        <span class="tag">Counter</span>
+                        <span class="tag">Comparator</span>
+                        <span class="tag">Memory</span>
+                        <span class="tag">Verification</span>
+                    </div>
+
+                </div>
+            </article>
+
+            <!-- POWER CONTROLLER PROJECT -->
+
+            <article class="card project-card">
+
+                <div class="gallery">
+                    <img class="single"
+                         src="images/power-controller-waveform.png"
+                         alt="Power Controller and Clock Mapper waveform">
+                </div>
+
+                <div class="image-caption">
+                    Power Controller and Clock Mapper simulation
+                </div>
+
+                <div class="project-content">
+
+                    <div class="project-date">2026</div>
+
+                    <h3>Power Controller and Clock Mapper Verification</h3>
+
+                    <p>
+                        RTL development and functional verification of
+                        power management and clock mapping modules.
+                    </p>
+
+                    <ul>
+                        <li>Developed FSM-based Power Controller logic to manage power and clock requests.</li>
+                        <li>Implemented Clock Mapper functionality with 32 Hz clock generation.</li>
+                        <li>Verified control operations, clock generation, and interrupt conditions using SystemVerilog testbenches.</li>
+                    </ul>
+
+                    <div class="project-tags">
+                        <span class="tag">Verilog</span>
+                        <span class="tag">SystemVerilog</span>
+                        <span class="tag">FSM</span>
+                        <span class="tag">Clock Mapper</span>
+                        <span class="tag">Simulation</span>
+                    </div>
+
+                </div>
+            </article>
+
+            <!-- ATMEGA PROJECT -->
+
+            <article class="card project-card">
+
+                <div class="gallery">
+
+                    <img src="atmega_3d.jpg"
+                         alt="Yenduino custom Arduino PCB 3D view">
+
+                    <img src="atmega_ckt2.jpg"
+                         alt="ATmega328P circuit design">
+
+                    <img class="single"
+                         src="atmega_crkt.jpg"
+                         alt="ATmega328P trainer kit circuit">
+
+                </div>
+
+                <div class="image-caption">
+                    ATmega328P Trainer Kit and Yenduino PCB design
+                </div>
+
+                <div class="project-content">
+
+                    <div class="project-date">2025</div>
+
+                    <h3>ATmega328P Trainer Kit and Yenduino Custom Arduino Board</h3>
+
+                    <p>
+                        Development of an ATmega328P-based trainer kit
+                        and custom Arduino-compatible PCB.
+                    </p>
+
+                    <ul>
+                        <li>Developed an Embedded C-based trainer kit integrating LEDs, LCD, sensors, and buzzer.</li>
+                        <li>Designed a custom Arduino PCB using KiCad.</li>
+                        <li>Implemented and tested ADC, digital I/O, UART communication, and sensor interfacing.</li>
+                    </ul>
+
+                    <div class="project-tags">
+                        <span class="tag">Embedded C</span>
+                        <span class="tag">ATmega328P</span>
+                        <span class="tag">KiCad</span>
+                        <span class="tag">PCB Design</span>
+                        <span class="tag">UART</span>
+                    </div>
+
+                </div>
+            </article>
+
         </div>
-
-        <div class="project-tech">
-          <span class="tag">Verilog</span>
-          <span class="tag">SystemVerilog</span>
-          <span class="tag">APB</span>
-          <span class="tag">SPI</span>
-          <span class="tag">QuestaSim</span>
-          <span class="tag">Synopsys VCS</span>
-        </div>
-
-      </div>
-    </article>
-
-    <!-- PROJECT 2 -->
-
-    <article class="project-card reveal">
-      <div class="project-content">
-
-        <div class="project-number">PROJECT 02</div>
-
-        <h3>S2C Configurable Counter – RTL Design and Verification</h3>
-
-        <p>
-          RTL design and functional verification of a configurable counter module.
-        </p>
-
-        <ul>
-          <li>Worked on counter functionality using Verilog and SystemVerilog.</li>
-          <li>Developed testbench components to verify counter behaviour under different operating conditions.</li>
-          <li>Performed simulation and waveform analysis to examine functional behaviour.</li>
-        </ul>
-
-        <div class="gallery-label">Code & Output</div>
-
-        <div class="project-gallery">
-          <div class="gallery-item">
-            <img src="S2C_counter.png" alt="S2C Counter output"
-                 loading="lazy" onerror="imageFallback(this)">
-            <div class="image-fallback">Counter output</div>
-          </div>
-
-          <div class="gallery-item">
-            <img src="s2c_counter_code.png" alt="S2C Counter code"
-                 loading="lazy" onerror="imageFallback(this)">
-            <div class="image-fallback">Counter code</div>
-          </div>
-        </div>
-
-        <div class="project-tech">
-          <span class="tag">Verilog</span>
-          <span class="tag">SystemVerilog</span>
-          <span class="tag">Testbench</span>
-          <span class="tag">Simulation</span>
-        </div>
-
-      </div>
-    </article>
-
-    <!-- PROJECT 3 -->
-
-    <article class="project-card reveal">
-      <div class="project-content">
-
-        <div class="project-number">PROJECT 03</div>
-
-        <h3>S2C 32-bit Comparator – Functional Verification</h3>
-
-        <p>
-          Functional verification of a 32-bit comparator module using SystemVerilog.
-        </p>
-
-        <ul>
-          <li>Analysed comparator functionality and output conditions.</li>
-          <li>Developed SystemVerilog testbench components to exercise comparison scenarios.</li>
-          <li>Used simulation waveforms to examine and debug design behaviour.</li>
-        </ul>
-
-        <div class="gallery-label">Code, Waveform & Output</div>
-
-        <div class="project-gallery">
-          <div class="gallery-item">
-            <img src="s2c_comp_code.png" alt="S2C Comparator code"
-                 loading="lazy" onerror="imageFallback(this)">
-            <div class="image-fallback">Comparator code</div>
-          </div>
-
-          <div class="gallery-item">
-            <img src="s2c_comp_wave.png" alt="S2C Comparator waveform"
-                 loading="lazy" onerror="imageFallback(this)">
-            <div class="image-fallback">Comparator waveform</div>
-          </div>
-
-          <div class="gallery-item">
-            <img src="s2c_comp_o_p.png" alt="S2C Comparator output"
-                 loading="lazy" onerror="imageFallback(this)">
-            <div class="image-fallback">Comparator output</div>
-          </div>
-        </div>
-
-        <div class="project-tech">
-          <span class="tag">SystemVerilog</span>
-          <span class="tag">Functional Verification</span>
-          <span class="tag">Simulation</span>
-        </div>
-
-      </div>
-    </article>
-
-    <!-- PROJECT 4 -->
-
-    <article class="project-card reveal">
-      <div class="project-content">
-
-        <div class="project-number">PROJECT 04</div>
-
-        <h3>S2C Memory – RTL Design and Functional Verification</h3>
-
-        <p>
-          Memory module design and verification using SystemVerilog testbench techniques.
-        </p>
-
-        <ul>
-          <li>Worked on memory read and write functionality.</li>
-          <li>Developed testbench components to exercise memory operations.</li>
-          <li>Analysed simulation output and waveforms to verify functional behaviour.</li>
-        </ul>
-
-        <div class="gallery-label">Code, Waveform & Output</div>
-
-        <div class="project-gallery">
-          <div class="gallery-item">
-            <img src="s2c_memory_code.png" alt="S2C Memory code"
-                 loading="lazy" onerror="imageFallback(this)">
-            <div class="image-fallback">Memory code</div>
-          </div>
-
-          <div class="gallery-item">
-            <img src="s2c_memory_wave.png" alt="S2C Memory waveform"
-                 loading="lazy" onerror="imageFallback(this)">
-            <div class="image-fallback">Memory waveform</div>
-          </div>
-
-          <div class="gallery-item">
-            <img src="s2c_memory.png" alt="S2C Memory output"
-                 loading="lazy" onerror="imageFallback(this)">
-            <div class="image-fallback">Memory output</div>
-          </div>
-        </div>
-
-        <div class="project-tech">
-          <span class="tag">Verilog</span>
-          <span class="tag">SystemVerilog</span>
-          <span class="tag">Memory</span>
-          <span class="tag">Verification</span>
-          <span class="tag">Waveform Debugging</span>
-        </div>
-
-      </div>
-    </article>
-
-    <!-- PROJECT 5 -->
-
-    <article class="project-card reveal">
-      <div class="project-content">
-
-        <div class="project-number">PROJECT 05</div>
-
-        <h3>ATmega328P Trainer Kit and Yenduino Custom Board</h3>
-
-        <p>
-          Hardware design and development involving an ATmega328P-based trainer kit and a custom Arduino-compatible board.
-        </p>
-
-        <ul>
-          <li>Worked on circuit design and board-level development.</li>
-          <li>Explored hardware integration and component placement.</li>
-          <li>Used design tools to develop and review board layouts.</li>
-        </ul>
-
-        <div class="gallery-label">Board Design Gallery</div>
-
-        <div class="project-gallery">
-          <div class="gallery-item">
-            <img src="atmega_3d.jpg" alt="ATmega board 3D view"
-                 loading="lazy" onerror="imageFallback(this)">
-            <div class="image-fallback">3D board view</div>
-          </div>
-
-          <div class="gallery-item">
-            <img src="atmega_ckt2.jpg" alt="ATmega circuit design"
-                 loading="lazy" onerror="imageFallback(this)">
-            <div class="image-fallback">Circuit design</div>
-          </div>
-
-          <div class="gallery-item">
-            <img src="atmega_crkt.jpg" alt="ATmega board design"
-                 loading="lazy" onerror="imageFallback(this)">
-            <div class="image-fallback">Board design</div>
-          </div>
-        </div>
-
-        <div class="project-tech">
-          <span class="tag">ATmega328P</span>
-          <span class="tag">KiCad</span>
-          <span class="tag">Arduino IDE</span>
-          <span class="tag">PCB Design</span>
-        </div>
-
-      </div>
-    </article>
-
-  </div>
-</div>
+    </div>
 </section>
 
 <!-- CONTACT -->
 
 <section id="contact">
-<div class="container">
+    <div class="container reveal">
 
-  <div class="section-heading reveal">
-    <div class="section-kicker">Get In Touch</div>
-    <h2 class="section-title">Contact Me</h2>
-    <p class="section-subtitle">Contact details and professional links.</p>
-  </div>
+        <h2 class="section-title">Contact</h2>
 
-  <div class="contact-wrapper">
+        <div class="card contact-card">
 
-    <div class="contact-info reveal">
-      <h3>Contact Details</h3>
+            <h3>Neha S</h3>
 
-      <div class="contact-detail">
-        <small>Email</small>
-        <a href="mailto:nehas04551@gmail.com">nehas04551@gmail.com</a>
-      </div>
+            <p>
+                Bangalore, Karnataka, India<br>
+                +91 7975882432<br>
+                nehas04551@gmail.com
+            </p>
 
-      <div class="contact-detail">
-        <small>LinkedIn</small>
-        <a href="https://linkedin.com/in/neha-s-28551326a" target="_blank" rel="noopener">
-          linkedin.com/in/neha-s-28551326a
-        </a>
-      </div>
+            <div class="contact-links">
 
-      <div class="contact-detail">
-        <small>GitHub</small>
-        <a href="https://github.com/NEHA-S07" target="_blank" rel="noopener">
-          github.com/NEHA-S07
-        </a>
-      </div>
+                <a href="https://linkedin.com/in/neha-s07"
+                   target="_blank" rel="noopener">
+                    LinkedIn
+                </a>
 
-      <div class="contact-detail">
-        <small>Location</small>
-        <span>Bangalore, Karnataka, India</span>
-      </div>
+                <a href="https://github.com/neha-s07"
+                   target="_blank" rel="noopener">
+                    GitHub
+                </a>
+
+                <a href="mailto:nehas04551@gmail.com">
+                    Email
+                </a>
+
+                <a href="Neha_S_Resume.pdf"
+                   target="_blank" rel="noopener">
+                    Resume
+                </a>
+
+            </div>
+
+            <form class="contact-form"
+                  action="https://formspree.io/f/meozayqr"
+                  method="POST">
+
+                <input type="text"
+                       name="name"
+                       placeholder="Your Name"
+                       required>
+
+                <input type="email"
+                       name="email"
+                       placeholder="Your Email"
+                       required>
+
+                <textarea name="message"
+                          placeholder="Your Message"
+                          required></textarea>
+
+                <button type="submit" class="btn">
+                    Send Message
+                </button>
+
+            </form>
+
+        </div>
+
     </div>
-
-    <form class="contact-form reveal" action="https://formspree.io/f/meozayqr" method="POST">
-      <h3>Send a Message</h3>
-
-      <input type="text" name="name" placeholder="Your Name" required>
-      <input type="email" name="email" placeholder="Your Email" required>
-      <input type="text" name="subject" placeholder="Subject" required>
-      <textarea name="message" placeholder="Your Message" required></textarea>
-
-      <button type="submit" class="btn btn-primary">
-        Send Message →
-      </button>
-    </form>
-
-  </div>
-</div>
 </section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
-<div class="container">
-  © <span id="year"></span> Neha S. Designed with care.
-</div>
+    <p>© 2026 Neha S. All Rights Reserved.</p>
 </footer>
 
 <!-- IMAGE LIGHTBOX -->
 
-<div class="lightbox" id="lightbox" aria-label="Image preview">
-  <button class="lightbox-close" id="lightboxClose" aria-label="Close image preview">×</button>
-  <img src="" alt="Enlarged project preview" id="lightboxImage">
+<div class="lightbox" id="lightbox">
+    <img src="" alt="Project image preview" id="lightboxImage">
 </div>
 
 <script>
-
-/* IMAGE FALLBACK */
-
-function imageFallback(img) {
-  img.style.display = "none";
-
-  const fallback = img.nextElementSibling;
-
-  if (fallback && fallback.classList.contains("image-fallback")) {
-    fallback.style.display = "grid";
-  }
-}
 
 /* DARK MODE */
 
 const themeToggle = document.getElementById("themeToggle");
 
 themeToggle.addEventListener("click", () => {
-  document.body.classList.toggle("dark");
+    document.body.classList.toggle("dark");
 
-  const isDark = document.body.classList.contains("dark");
+    const darkMode = document.body.classList.contains("dark");
 
-  themeToggle.textContent = isDark ? "☀" : "☾";
+    themeToggle.textContent = darkMode ? "☀" : "☾";
 
-  try {
-    localStorage.setItem("portfolio-theme", isDark ? "dark" : "light");
-  } catch (error) {
-    // Default theme remains functional.
-  }
+    localStorage.setItem("portfolio-theme", darkMode ? "dark" : "light");
 });
 
-try {
-  const savedTheme = localStorage.getItem("portfolio-theme");
-
-  if (savedTheme === "dark") {
+if (localStorage.getItem("portfolio-theme") === "dark") {
     document.body.classList.add("dark");
     themeToggle.textContent = "☀";
-  }
-} catch (error) {
-  // Use default light theme.
 }
 
-/* MOBILE MENU */
+/* SCROLL ANIMATION */
 
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+const observer = new IntersectionObserver((entries) => {
 
-menuToggle.addEventListener("click", () => {
-  navLinks.classList.toggle("active");
-  menuToggle.textContent = navLinks.classList.contains("active") ? "×" : "☰";
-});
+    entries.forEach(entry => {
 
-document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("active");
-    menuToggle.textContent = "☰";
-  });
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+
+    });
+
+}, { threshold: 0.08 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
 });
 
 /* IMAGE LIGHTBOX */
 
 const lightbox = document.getElementById("lightbox");
 const lightboxImage = document.getElementById("lightboxImage");
-const lightboxClose = document.getElementById("lightboxClose");
 
-document.querySelectorAll(".gallery-item img").forEach(img => {
-  img.addEventListener("click", () => {
-    if (img.style.display === "none") return;
+document.querySelectorAll(".gallery img").forEach(img => {
 
-    lightboxImage.src = img.src;
-    lightboxImage.alt = img.alt;
-    lightbox.classList.add("active");
-  });
-});
+    img.addEventListener("click", () => {
 
-function closeLightbox() {
-  lightbox.classList.remove("active");
-  lightboxImage.src = "";
-}
+        lightboxImage.src = img.src;
+        lightbox.style.display = "flex";
 
-lightboxClose.addEventListener("click", closeLightbox);
-
-lightbox.addEventListener("click", event => {
-  if (event.target === lightbox) {
-    closeLightbox();
-  }
-});
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    closeLightbox();
-  }
-});
-
-/* SCROLL REVEAL ANIMATION */
-
-const revealElements = document.querySelectorAll(".reveal");
-
-if ("IntersectionObserver" in window) {
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
     });
-  }, {
-    threshold:0.12,
-    rootMargin:"0px 0px -25px 0px"
-  });
 
-  revealElements.forEach(element => {
-    revealObserver.observe(element);
-  });
-} else {
-  revealElements.forEach(element => {
-    element.classList.add("visible");
-  });
-}
+});
 
-/* FOOTER YEAR */
+lightbox.addEventListener("click", () => {
+    lightbox.style.display = "none";
+    lightboxImage.src = "";
+});
 
-document.getElementById("year").textContent = new Date().getFullYear();
+document.addEventListener("keydown", (event) => {
+
+    if (event.key === "Escape") {
+        lightbox.style.display = "none";
+        lightboxImage.src = "";
+    }
+
+});
 
 </script>
 
 </body>
 </html>
-```
